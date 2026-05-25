@@ -27,6 +27,8 @@ const theme = {
     greyLight2: "#F2F2F2",
     greyMedium: "#666666",
     redLight: "#FF8484",
+    success: "#18C07A",
+    error: "#F23232",
   },
   metrics: {
     safeMargin: 8,

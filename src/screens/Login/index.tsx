@@ -4,6 +4,7 @@ import BasePasswordInput from "@/components/BasePasswordInput";
 import BaseRadioButton from "@/components/BaseRadioButton";
 import React, { useState } from "react";
 import { Image, Text, View } from "react-native";
+import Toast from "react-native-toast-message";
 import {
   ButtonContainer,
   Container,
@@ -15,13 +16,26 @@ import {
 
 const Login = () => {
   const [rememberLogin, setRememberLogin] = useState(false);
+  const [email, setEmail] = useState("");
+
+  const handleLogin = () => {
+    Toast.show({
+      type: "success",
+      text1: "Login realizado com sucesso!",
+    });
+  };
+
   return (
     <Container>
       <ImageContainer>
         <Image source={require("../../../assets/images/logo.png")} />
       </ImageContainer>
       <FormContainer>
-        <BaseInput placeholder="E-mail" />
+        <BaseInput
+          placeholder="E-mail"
+          value={email}
+          onChangeText={(text) => setEmail(text)}
+        />
         <View style={{ gap: 8 }}>
           <BasePasswordInput placeholder="Digite sua senha" />
           <BaseRadioButton
@@ -32,7 +46,7 @@ const Login = () => {
         </View>
       </FormContainer>
       <ButtonContainer>
-        <BaseButton variant="primary" title="Entrar" onPress={() => {}} />
+        <BaseButton variant="primary" title="Entrar" onPress={handleLogin} />
         <BaseButton
           variant="ghost"
           title="Realizar cadastro"
