@@ -2,6 +2,7 @@ import BaseButton from "@/components/BaseButton";
 import BaseInput from "@/components/BaseInput";
 import BasePasswordInput from "@/components/BasePasswordInput";
 import BaseRadioButton from "@/components/BaseRadioButton";
+import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { Image, Text, View } from "react-native";
 import Toast from "react-native-toast-message";
@@ -17,6 +18,7 @@ import {
 const Login = () => {
   const [rememberLogin, setRememberLogin] = useState(false);
   const [email, setEmail] = useState("");
+  const router = useRouter();
 
   const handleLogin = () => {
     Toast.show({
@@ -50,7 +52,7 @@ const Login = () => {
         <BaseButton
           variant="ghost"
           title="Realizar cadastro"
-          onPress={() => {}}
+          onPress={() => router.push("/registerEmail")}
         />
         <SocialLoginText>Ou</SocialLoginText>
         <SocialLoginButton>

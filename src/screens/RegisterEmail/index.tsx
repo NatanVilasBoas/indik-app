@@ -1,0 +1,36 @@
+import BaseInput from "@/components/BaseInput";
+import React, { useState } from "react";
+import { View } from "react-native";
+import { Container, OptionButton, OptionButtonText, Title } from "./styles";
+
+const RegisterEmail = () => {
+  const [email, setEmail] = useState("");
+
+  const handleOptionPress = (option: string) => {
+    const emailPrefix = email.split("@")[0] || "";
+    setEmail(emailPrefix + option);
+  };
+
+  return (
+    <Container>
+      <Title>Informe seu e-mail</Title>
+      <View style={{ marginTop: 32 }}>
+        <BaseInput
+          placeholder="seuemail@gmail.com"
+          value={email}
+          onChangeText={setEmail}
+        />
+        <View style={{ flexDirection: "row", gap: 8, marginTop: 8 }}>
+          <OptionButton onPress={() => handleOptionPress("@gmail.com")}>
+            <OptionButtonText>@gmail.com</OptionButtonText>
+          </OptionButton>
+          <OptionButton onPress={() => handleOptionPress("@outlook.com")}>
+            <OptionButtonText>@outlook.com</OptionButtonText>
+          </OptionButton>
+        </View>
+      </View>
+    </Container>
+  );
+};
+
+export default RegisterEmail;

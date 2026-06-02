@@ -1,5 +1,5 @@
-import FirstScreen from "@/screens/firstScreen";
+import Login from "@/screens/Login";
 
 export default function Index() {
-  return <FirstScreen />;
+  return <Login />;
 }
