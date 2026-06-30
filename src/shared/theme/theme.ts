@@ -29,6 +29,7 @@ const theme = {
     redLight: "#FF8484",
     success: "#18C07A",
     error: "#F23232",
+    placeholder: "#00000040",
   },
   metrics: {
     safeMargin: 8,

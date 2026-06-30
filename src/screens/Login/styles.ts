@@ -27,7 +27,7 @@ export const ButtonContainer = styled.View`
 export const SocialLoginText = styled.Text`
   font-family: ${({ theme }) => theme.fonts.PlusJakartaSansMedium};
   font-size: ${({ theme }) => theme.fonts.sizeSmall}px;
-  color: ${({ theme }) => theme.colors.greyLight};
+  color: ${({ theme }) => theme.colors.placeholder};
   text-align: center;
 `;
 

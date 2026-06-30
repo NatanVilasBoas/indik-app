@@ -4,7 +4,11 @@ interface StyledInputProps {
   disabled?: boolean;
 }
 
-export const StyledInput = styled.TextInput<StyledInputProps>`
+export const StyledInput = styled.TextInput.attrs<StyledInputProps>(
+  ({ theme }) => ({
+    placeholderTextColor: theme.colors.placeholder,
+  })
+)<StyledInputProps>`
   width: 90%;
   font-family: ${(props) => props.theme.fonts.PlusJakartaSansRegular};
   font-size: ${(props) => props.theme.fonts.sizeSmall}px;
