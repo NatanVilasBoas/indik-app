@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Keyboard, Platform, Text } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Container } from "./styles";
+import { Container, Content } from "./styles";
 
 interface CTAButtonProps {
   children?: React.ReactNode | string;
@@ -36,11 +36,13 @@ const CTAButton = ({ children }: CTAButtonProps) => {
 
   return (
     <Container $bottomOffset={bottomOffset}>
-      {typeof children === "string" ? (
-        <Text style={{ color: "white" }}>{children}</Text>
-      ) : (
-        children
-      )}
+      <Content>
+        {typeof children === "string" ? (
+          <Text style={{ color: "white" }}>{children}</Text>
+        ) : (
+          children
+        )}
+      </Content>
     </Container>
   );
 };

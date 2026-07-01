@@ -30,7 +30,7 @@ const RegisterEmail = () => {
           </OptionButton>
         </View>
       </View>
-      <CTAButton />
+      <CTAButton>Continuar</CTAButton>
     </Container>
   );
 };
