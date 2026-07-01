@@ -1,4 +1,5 @@
 import BaseInput from "@/components/BaseInput";
+import CTAButton from "@/components/CTAButton";
 import React, { useState } from "react";
 import { View } from "react-native";
 import { Container, OptionButton, OptionButtonText, Title } from "./styles";
@@ -12,7 +13,7 @@ const RegisterEmail = () => {
   };
 
   return (
-    <Container>
+    <Container behavior="padding">
       <Title>Informe seu e-mail</Title>
       <View style={{ marginTop: 32 }}>
         <BaseInput
@@ -29,6 +30,7 @@ const RegisterEmail = () => {
           </OptionButton>
         </View>
       </View>
+      <CTAButton />
     </Container>
   );
 };
