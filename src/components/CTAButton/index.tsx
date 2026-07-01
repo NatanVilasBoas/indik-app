@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { Keyboard, Platform, Text } from "react-native";
+import { Keyboard, Platform, Text, TouchableOpacityProps } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Container, Content } from "./styles";
 
-interface CTAButtonProps {
+interface CTAButtonProps extends TouchableOpacityProps {
   children?: React.ReactNode | string;
 }
 
-const CTAButton = ({ children }: CTAButtonProps) => {
+const CTAButton = ({ children, ...props }: CTAButtonProps) => {
   const insets = useSafeAreaInsets();
   const [keyboardHeight, setKeyboardHeight] = useState(0);
 
@@ -36,7 +36,7 @@ const CTAButton = ({ children }: CTAButtonProps) => {
 
   return (
     <Container $bottomOffset={bottomOffset}>
-      <Content>
+      <Content {...props}>
         {typeof children === "string" ? (
           <Text style={{ color: "white" }}>{children}</Text>
         ) : (
