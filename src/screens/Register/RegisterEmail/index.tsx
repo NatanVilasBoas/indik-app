@@ -1,15 +1,22 @@
 import BaseInput from "@/components/BaseInput";
 import CTAButton from "@/components/CTAButton";
+import Icon from "@/components/Icon";
+import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { View } from "react-native";
 import { Container, OptionButton, OptionButtonText, Title } from "./styles";
 
 const RegisterEmail = () => {
   const [email, setEmail] = useState("");
+  const router = useRouter();
 
   const handleOptionPress = (option: string) => {
     const emailPrefix = email.split("@")[0] || "";
     setEmail(emailPrefix + option);
+  };
+
+  const handleContinue = () => {
+    router.push("/registerName");
   };
 
   return (
@@ -30,7 +37,9 @@ const RegisterEmail = () => {
           </OptionButton>
         </View>
       </View>
-      <CTAButton>Continuar</CTAButton>
+      <CTAButton onPress={handleContinue}>
+        <Icon name="arrowRight" color="white" />
+      </CTAButton>
     </Container>
   );
 };
