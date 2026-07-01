@@ -3,7 +3,11 @@ import { Keyboard, Platform, Text } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Container } from "./styles";
 
-const CTAButton = () => {
+interface CTAButtonProps {
+  children?: React.ReactNode | string;
+}
+
+const CTAButton = ({ children }: CTAButtonProps) => {
   const insets = useSafeAreaInsets();
   const [keyboardHeight, setKeyboardHeight] = useState(0);
 
@@ -32,7 +36,11 @@ const CTAButton = () => {
 
   return (
     <Container $bottomOffset={bottomOffset}>
-      <Text style={{ color: "white" }}>CTAButton</Text>
+      {typeof children === "string" ? (
+        <Text style={{ color: "white" }}>{children}</Text>
+      ) : (
+        children
+      )}
     </Container>
   );
 };
