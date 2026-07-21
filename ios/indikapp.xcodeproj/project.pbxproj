@@ -152,6 +152,7 @@
 				7526B7D5169D4809ABF8B60F /* Remove signature files (Xcode workaround) */,
 				C4F6D87AD6B04CF5ABBF15E9 /* Remove signature files (Xcode workaround) */,
 				393C4FC0B3144415A92D1859 /* Remove signature files (Xcode workaround) */,
+				EF785F15DABA452AB9C66BBA /* Remove signature files (Xcode workaround) */,
 			);
 			buildRules = (
 			);
@@ -392,6 +393,20 @@
 			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-indikapp/expo-configure-project.sh\"\n";
 		};
 		C4F6D87AD6B04CF5ABBF15E9 /* Remove signature files (Xcode workaround) */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Remove signature files (Xcode workaround)";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\n          echo \"Remove signature files (Xcode workaround)\";\n          rm -rf \"$CONFIGURATION_BUILD_DIR/MapLibre.xcframework-ios.signature\";\n        ";
+		};
+		EF785F15DABA452AB9C66BBA /* Remove signature files (Xcode workaround) */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
