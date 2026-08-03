@@ -43,7 +43,7 @@ export const Content = styled.View`
 export const LabelText = styled.Text`
   font-family: ${(props) => props.theme.fonts.UnageoRegular};
   font-size: ${(props) => props.theme.fonts.sizeSmall}px;
-  color: ${(props) => props.theme.colors.greyMedium};
+  color: ${(props) => props.theme.colors.greyMedium2};
   margin-bottom: 6px;
 `;
 

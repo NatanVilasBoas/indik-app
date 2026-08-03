@@ -44,12 +44,12 @@ const Login = () => {
         <BaseButton variant="secondary" title="Entrar" onPress={handleLogin} />
         <BaseButton
           variant="ghostLight"
-          leftIcon={"arrowLeft"}
+          leftIcon={"google"}
           title="Entrar com Google"
         />
         <BaseButton
           variant="ghostLight"
-          leftIcon={"arrowLeft"}
+          leftIcon={"apple"}
           title="Entrar com Apple"
         />
         <RegisterContainer>
