@@ -14,7 +14,7 @@ export const Container = styled(TouchableOpacity)<ContainerProps>`
   justify-content: center;
   gap: 8px;
 
-  height: 48px;
+  height: 52px;
   padding: ${({ iconOnly }) => (iconOnly ? "0px" : "0 16px")};
 
   border-radius: ${({ iconOnly }) => (iconOnly ? "24px" : "999px")};
@@ -26,8 +26,9 @@ export const Container = styled(TouchableOpacity)<ContainerProps>`
       case "primary":
         return theme.colors.black;
       case "secondary":
-        return theme.colors.greyMedium;
+        return theme.colors.primary;
       case "ghost":
+      case "ghostLight":
       case "link":
         return "transparent";
       default:
@@ -35,10 +36,19 @@ export const Container = styled(TouchableOpacity)<ContainerProps>`
     }
   }};
 
-  border-width: ${({ variant }) => (variant === "ghost" ? "2px" : "0px")};
+  border-width: ${({ variant }) =>
+    variant === "ghost" ? "2px" : variant === "ghostLight" ? "1.6px" : "0px"};
 
-  border-color: ${({ theme, variant }) =>
-    variant === "ghost" ? theme.colors.black : "transparent"};
+  border-color: ${({ theme, variant }) => {
+    switch (variant) {
+      case "ghost":
+        return theme.colors.black;
+      case "ghostLight":
+        return theme.colors.greyLight;
+      default:
+        return "transparent";
+    }
+  }};
 
   width: ${({ iconOnly }) => (iconOnly ? "48px" : "auto")};
 `;
@@ -49,7 +59,7 @@ interface LabelProps {
 }
 
 export const Label = styled.Text<LabelProps>`
-  font-family: ${({ theme }) => theme.fonts.PlusJakartaSansMedium};
+  font-family: ${({ theme }) => theme.fonts.UnageoSemiBold};
   font-size: ${({ theme }) => theme.fonts.sizeSmall}px;
 
   color: ${({ theme, variant, disabled }) => {
@@ -59,10 +69,11 @@ export const Label = styled.Text<LabelProps>`
       case "primary":
         return theme.colors.white;
       case "secondary":
-        return theme.colors.white;
+        return theme.colors.primaryDark;
       case "ghost":
+      case "ghostLight":
       case "link":
-        return theme.colors.black;
+        return theme.colors.greyDarkest;
       default:
         return theme.colors.white;
     }

@@ -3,7 +3,12 @@ import { ActivityIndicator, TouchableOpacityProps } from "react-native";
 import Icon, { IconName } from "../Icon";
 import { Container, Label } from "./styles";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "link";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "ghost"
+  | "ghostLight"
+  | "link";
 
 interface BaseButtonProps extends TouchableOpacityProps {
   title?: string;

@@ -27,6 +27,13 @@ export default function ThemeProvider({
     PlusJakartaSansMedium: require("../../assets/fonts/Plus_Jakarta_Sans/PlusJakartaSans-Medium.ttf"),
     PlusJakartaSansRegular: require("../../assets/fonts/Plus_Jakarta_Sans/PlusJakartaSans-Regular.ttf"),
     PlusJakartaSansSemiBold: require("../../assets/fonts/Plus_Jakarta_Sans/PlusJakartaSans-SemiBold.ttf"),
+    UnageoBlack: require("../../assets/fonts/Unageo/Unageo-Black.ttf"),
+    UnageoBold: require("../../assets/fonts/Unageo/Unageo-Bold.ttf"),
+    UnageoExtraBold: require("../../assets/fonts/Unageo/Unageo-ExtraBold.ttf"),
+    UnageoLight: require("../../assets/fonts/Unageo/Unageo-Light.ttf"),
+    UnageoMedium: require("../../assets/fonts/Unageo/Unageo-Medium.ttf"),
+    UnageoRegular: require("../../assets/fonts/Unageo/Unageo-Regular.ttf"),
+    UnageoSemiBold: require("../../assets/fonts/Unageo/Unageo-SemiBold.ttf"),
   });
 
   useEffect(() => {

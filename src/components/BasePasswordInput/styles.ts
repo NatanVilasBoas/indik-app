@@ -6,7 +6,7 @@ interface StyledInputProps {
 
 export const StyledInput = styled.TextInput<StyledInputProps>`
   width: 90%;
-  font-family: ${(props) => props.theme.fonts.PlusJakartaSansRegular};
+  font-family: ${(props) => props.theme.fonts.UnageoRegular};
   font-size: ${(props) => props.theme.fonts.sizeSmall}px;
   color: ${(props) =>
     props.disabled ? props.theme.colors.greyMedium : props.theme.colors.black};
