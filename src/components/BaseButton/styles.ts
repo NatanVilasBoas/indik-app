@@ -12,7 +12,7 @@ export const Container = styled(TouchableOpacity)<ContainerProps>`
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
 
   height: 52px;
   padding: ${({ iconOnly }) => (iconOnly ? "0px" : "0 16px")};
@@ -59,7 +59,8 @@ interface LabelProps {
 }
 
 export const Label = styled.Text<LabelProps>`
-  font-family: ${({ theme }) => theme.fonts.UnageoSemiBold};
+  font-family: ${({ theme, variant }) =>
+    variant === "link" ? theme.fonts.UnageoMedium : theme.fonts.UnageoSemiBold};
   font-size: ${({ theme }) => theme.fonts.sizeSmall}px;
 
   color: ${({ theme, variant, disabled }) => {
