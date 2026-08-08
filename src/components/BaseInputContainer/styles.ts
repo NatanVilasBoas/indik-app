@@ -27,7 +27,7 @@ export const Container = styled.View<ContainerProps>`
   border-width: 2px;
   width: 100%;
   border-color: ${(props) =>
-    props.focused ? props.theme.colors.black : props.theme.colors.greyLight};
+    props.focused ? props.theme.colors.grey : props.theme.colors.greyLight};
   background-color: ${(props) =>
     props.disabled ? props.theme.colors.greyLight2 : "transparent"};
 `;

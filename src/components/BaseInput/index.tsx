@@ -43,7 +43,7 @@ export default function BaseInput({
       rightIcon={
         <>
           {value !== "" && disabled === false && isFocused && (
-            <Icon name="clear" onPress={handleClearInput} />
+            <Icon name="clear" onPress={handleClearInput} color="grey" />
           )}
           {disabled && showLockIcon && (
             <Icon name="lockThin" color="black" size={18} />

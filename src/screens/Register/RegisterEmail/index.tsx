@@ -44,11 +44,7 @@ const RegisterEmail = () => {
             </OptionButton>
           </View>
         </View>
-        <CTAButton
-          onPress={handleContinue}
-          style={{ paddingHorizontal: 68, paddingVertical: 20 }}
-          disabled={buttonDisabled}
-        >
+        <CTAButton onPress={handleContinue} disabled={buttonDisabled}>
           <Icon
             name="arrowRight"
             color={buttonDisabled ? "white" : "primaryDark"}

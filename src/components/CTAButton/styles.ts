@@ -12,6 +12,7 @@ export const Content = styled.TouchableOpacity.attrs({
 })`
   background-color: ${({ disabled, theme }) =>
     disabled ? theme.colors.greyLight : theme.colors.primary};
+  padding: 20px 68px;
   border-radius: 100px;
   align-items: center;
   justify-content: center;

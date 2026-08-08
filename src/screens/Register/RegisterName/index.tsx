@@ -9,8 +9,10 @@ import { Container, Title } from "./styles";
 const RegisterName = () => {
   const [name, setName] = useState("");
 
+  const buttonDisabled = name.trim().length < 3;
+
   return (
-    <RegisterScreen currentStep={2} totalSteps={2}>
+    <RegisterScreen currentStep={3} totalSteps={10}>
       <Container>
         <Title>Como devemos te chamar?</Title>
         <View style={{ marginTop: 32 }}>
@@ -20,8 +22,11 @@ const RegisterName = () => {
             onChangeText={setName}
           />
         </View>
-        <CTAButton>
-          <Icon name="arrowRight" color="white" />
+        <CTAButton disabled={buttonDisabled}>
+          <Icon
+            name="arrowRight"
+            color={buttonDisabled ? "white" : "primaryDark"}
+          />
         </CTAButton>
       </Container>
     </RegisterScreen>
