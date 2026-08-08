@@ -13,7 +13,7 @@ export const Container = styled.View<{ $withProgress: boolean }>`
 
 export const ProgressTrack = styled.View`
   flex: 1;
-  height: 10px;
+  height: 6px;
   overflow: hidden;
   border-radius: 100px;
   background-color: ${({ theme }) => theme.colors.greyLight};
