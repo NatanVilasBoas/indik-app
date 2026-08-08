@@ -1,8 +1,8 @@
 import { styled } from "styled-components/native";
 
-export const Container = styled.View<{ $bottomOffset: number }>`
+export const Container = styled.View`
   position: absolute;
-  bottom: ${({ $bottomOffset }) => `${$bottomOffset}px`};
+  bottom: 0px;
   left: 16px;
   right: 16px;
 `;
@@ -10,8 +10,8 @@ export const Container = styled.View<{ $bottomOffset: number }>`
 export const Content = styled.TouchableOpacity.attrs({
   activeOpacity: 0.7,
 })`
-  background-color: ${({ theme }) => theme.colors.black};
-  padding: 12px 16px;
+  background-color: ${({ disabled, theme }) =>
+    disabled ? theme.colors.greyLight : theme.colors.primary};
   border-radius: 100px;
   align-items: center;
   justify-content: center;

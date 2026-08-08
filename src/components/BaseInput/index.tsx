@@ -52,6 +52,7 @@ export default function BaseInput({
       }
     >
       <StyledInput
+        autoCapitalize="none"
         editable={!disabled}
         disabled={disabled}
         value={value}

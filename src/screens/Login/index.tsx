@@ -26,6 +26,10 @@ const Login = () => {
     });
   };
 
+  const handleRegister = () => {
+    router.push("/registerEmail");
+  };
+
   return (
     <Container>
       <ImageContainer>
@@ -54,7 +58,7 @@ const Login = () => {
         />
         <RegisterContainer>
           <RegisterText>Ainda não é cadastrado?</RegisterText>
-          <TouchableOpacity onPress={() => {}} activeOpacity={0.7}>
+          <TouchableOpacity onPress={handleRegister} activeOpacity={0.7}>
             <RegisterTextLink>Cadastre-se</RegisterTextLink>
           </TouchableOpacity>
         </RegisterContainer>
