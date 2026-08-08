@@ -23,10 +23,10 @@ const RegisterEmail = () => {
   };
 
   return (
-    <RegisterScreen currentStep={1} totalSteps={8}>
+    <RegisterScreen currentStep={1} totalSteps={10}>
       <Container>
         <Title>Informe seu e-mail</Title>
-        <View style={{ marginTop: 32 }}>
+        <View style={{ marginTop: 16 }}>
           <BaseInput
             placeholder="seuemail@gmail.com"
             value={email}
@@ -49,7 +49,10 @@ const RegisterEmail = () => {
           style={{ paddingHorizontal: 68, paddingVertical: 20 }}
           disabled={buttonDisabled}
         >
-          <Icon name="arrowRight" color={buttonDisabled ? "white" : "black"} />
+          <Icon
+            name="arrowRight"
+            color={buttonDisabled ? "white" : "primaryDark"}
+          />
         </CTAButton>
       </Container>
     </RegisterScreen>
