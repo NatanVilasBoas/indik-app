@@ -27,7 +27,7 @@ const Login = () => {
   };
 
   const handleRegister = () => {
-    router.push("/registerEmail");
+    router.push("/register");
   };
 
   return (
