@@ -1,10 +1,10 @@
 import BaseInput from "@/components/BaseInput";
 import CTAButton from "@/components/CTAButton";
 import Icon from "@/components/Icon";
+import { RegisterScreensBaseProps } from "@/shared/interfaces/registerScreens";
 import React, { useState } from "react";
 import { View } from "react-native";
 import { Container, OptionButton, OptionButtonText, Title } from "./styles";
-import { RegisterScreensBaseProps } from "@/shared/interfaces/registerScreens";
 
 const RegisterEmail = ({ handleContinue }: RegisterScreensBaseProps) => {
   const [email, setEmail] = useState("");

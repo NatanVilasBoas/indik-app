@@ -1,4 +1,4 @@
-import { Slot, usePathname } from "expo-router";
+import { Stack, usePathname } from "expo-router";
 
 import RegisterScreen from "@/components/RegisterScreen";
 
@@ -17,7 +17,16 @@ const RegisterLayout = () => {
 
   return (
     <RegisterScreen currentStep={currentStep} totalSteps={10}>
-      <Slot />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          animation: "slide_from_right",
+        }}
+      >
+        <Stack.Screen name="email" />
+        <Stack.Screen name="verify-email" />
+        <Stack.Screen name="name" />
+      </Stack>
     </RegisterScreen>
   );
 };

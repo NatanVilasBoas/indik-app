@@ -18,10 +18,3 @@ export const ProgressTrack = styled.View`
   border-radius: 100px;
   background-color: ${({ theme }) => theme.colors.greyLight};
 `;
-
-export const ProgressFill = styled.View<{ $progress: number }>`
-  width: ${({ $progress }) => `${Math.min(Math.max($progress, 0), 1) * 100}%`};
-  height: 100%;
-  border-radius: 100px;
-  background-color: ${({ theme }) => theme.colors.primary};
-`;

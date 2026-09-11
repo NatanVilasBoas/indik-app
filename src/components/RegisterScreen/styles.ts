@@ -8,7 +8,7 @@ export const Screen = styled.KeyboardAvoidingView`
 export const Card = styled.View`
   flex: 1;
   overflow: hidden;
-  padding: 24px 24px;
+  padding: 24px;
   border-top-left-radius: 40px;
   border-top-right-radius: 40px;
   background-color: ${({ theme }) => theme.colors.white};
