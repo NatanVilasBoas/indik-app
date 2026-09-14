@@ -1,5 +1,9 @@
 import React, { useRef, useState } from "react";
-import { NativeSyntheticEvent, TextInput } from "react-native";
+import {
+  NativeSyntheticEvent,
+  TextInput,
+  useWindowDimensions,
+} from "react-native";
 import { Container, Input } from "./styles";
 
 interface BaseTokenInputProps {
@@ -19,6 +23,12 @@ const BaseTokenInput = ({
 }: BaseTokenInputProps) => {
   const inputsRef = useRef<(TextInput | null)[]>([]);
   const [isAnyFocused, setIsAnyFocused] = useState(false);
+  const { width: screenWidth } = useWindowDimensions();
+
+  const tokenSize = Math.min(
+    Math.max((screenWidth - 48 - (length - 1) * 8) / length, 30),
+    52,
+  );
 
   const focusInput = (idx: number) => {
     inputsRef.current[idx]?.focus();
@@ -97,6 +107,10 @@ const BaseTokenInput = ({
           textAlign="center"
           textContentType="oneTimeCode"
           autoComplete="sms-otp"
+          style={{
+            width: tokenSize,
+            height: tokenSize * 1.12,
+          }}
         />
       ))}
     </Container>

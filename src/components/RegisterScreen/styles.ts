@@ -9,7 +9,7 @@ export const Card = styled.View`
   flex: 1;
   overflow: hidden;
   padding: 24px;
-  border-top-left-radius: 40px;
-  border-top-right-radius: 40px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
   background-color: ${({ theme }) => theme.colors.white};
 `;

@@ -1,28 +1,58 @@
-import React from "react";
+import React, { useState } from "react";
 
+import BaseTokenInput from "@/components/BaseTokenInput";
 import CTAButton from "@/components/CTAButton";
 import Icon from "@/components/Icon";
 import { RegisterScreensBaseProps } from "@/shared/interfaces/registerScreens";
-import { Container, InfoText, InfoTextBold, Title, TitleBold } from "./styles";
+import {
+  ActionContainer,
+  Container,
+  InfoText,
+  InfoTextBold,
+  Title,
+  TitleBold,
+  TokenInputContainer,
+} from "./styles";
 
 const VerifyEmail = ({ handleContinue }: RegisterScreensBaseProps) => {
-  const buttonDisabled = false;
+  const [token, setToken] = useState<string[]>(() => Array(6).fill(""));
+  const buttonDisabled = token.some((digit) => digit === "");
+
   return (
     <Container>
       <Title>
         Verifique seu <TitleBold>e-mail</TitleBold>
       </Title>
+      <TokenInputContainer>
+        <BaseTokenInput value={token} onChange={setToken} />
+      </TokenInputContainer>
       <InfoText>
         Enviamos um código de verificação para o seu e-mail{" "}
         <InfoTextBold>“k***te@gmail.com”</InfoTextBold>. Insira o código para
         continuar.
       </InfoText>
-      <CTAButton onPress={handleContinue} disabled={buttonDisabled}>
-        <Icon
-          name="arrowRight"
-          color={buttonDisabled ? "white" : "primaryDark"}
-        />
-      </CTAButton>
+      <ActionContainer>
+        <InfoText
+          style={{
+            marginBottom: 16,
+          }}
+        >
+          Não recebeu o código?{" "}
+          <InfoTextBold onPress={() => console.log("Reenviar código")}>
+            Reenviar
+          </InfoTextBold>
+        </InfoText>
+        <CTAButton
+          onPress={handleContinue}
+          disabled={buttonDisabled}
+          isAbsolute={false}
+        >
+          <Icon
+            name="arrowRight"
+            color={buttonDisabled ? "white" : "primaryDark"}
+          />
+        </CTAButton>
+      </ActionContainer>
     </Container>
   );
 };
