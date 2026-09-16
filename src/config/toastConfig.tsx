@@ -32,12 +32,12 @@ const toastConfig = {
       }}
       contentContainerStyle={{ padding: 16, gap: 8 }}
       text1Style={{
-        fontFamily: theme.fonts.DMSansMedium,
+        fontFamily: theme.fonts.UnageoMedium,
         fontSize: theme.fonts.sizeMedium,
         color: theme.colors.white,
       }}
       text2Style={{
-        fontFamily: theme.fonts.DMSansRegular,
+        fontFamily: theme.fonts.UnageoRegular,
         fontSize: theme.fonts.sizeSmall,
         color: theme.colors.white,
       }}
@@ -65,12 +65,12 @@ const toastConfig = {
       }}
       contentContainerStyle={{ padding: 16, gap: 8 }}
       text1Style={{
-        fontFamily: theme.fonts.DMSansMedium,
+        fontFamily: theme.fonts.UnageoMedium,
         fontSize: theme.fonts.sizeMedium,
         color: theme.colors.white,
       }}
       text2Style={{
-        fontFamily: theme.fonts.DMSansRegular,
+        fontFamily: theme.fonts.UnageoRegular,
         fontSize: theme.fonts.sizeSmall,
         color: theme.colors.white,
       }}

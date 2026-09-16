@@ -8,17 +8,15 @@ interface InputProps {
 
 export const Container = styled.View`
   flex-direction: row;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   gap: 8px;
 `;
 
 export const Input = styled(TextInput)<InputProps>`
-  width: 44px;
-  height: 52px;
   border-width: 2px;
   border-color: ${({ isFocused, theme }) =>
-    isFocused ? theme.colors.black : theme.colors.greyLight};
+    isFocused ? theme.colors.grey : theme.colors.greyLight};
   border-radius: 12px;
   font-size: ${({ theme }) => theme.fonts.sizeMedium}px;
   font-family: ${({ theme }) => theme.fonts.PlusJakartaSansRegular};

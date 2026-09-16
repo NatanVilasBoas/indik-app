@@ -1,5 +1,6 @@
 import theme from "@/shared/theme/theme";
 import { Pressable, StyleProp, View, ViewStyle } from "react-native";
+import { AppleIcon } from "../../../assets/icons/AppleIcon";
 import { ArrowLeftIcon } from "../../../assets/icons/ArrowLeftIcon";
 import { ArrowRightIcon } from "../../../assets/icons/ArrowRightIcon";
 import { CheckIcon } from "../../../assets/icons/CheckIcon";
@@ -7,6 +8,7 @@ import { ClearIcon } from "../../../assets/icons/ClearIcon";
 import { ErrorIcon } from "../../../assets/icons/ErrorIcon";
 import EyeCloseIcon from "../../../assets/icons/EyeCloseIcon";
 import EyeOpenIcon from "../../../assets/icons/EyeOpenIcon";
+import { GoogleIcon } from "../../../assets/icons/GoogleIcon";
 import LinkIcon from "../../../assets/icons/LinkIcon";
 import LockThinIcon from "../../../assets/icons/LockThinIcon";
 import SearchIcon from "../../../assets/icons/SearchIcon";
@@ -22,6 +24,8 @@ const iconRegistry = {
   link: LinkIcon,
   check: CheckIcon,
   error: ErrorIcon,
+  google: GoogleIcon,
+  apple: AppleIcon,
 };
 
 export interface IconProps {

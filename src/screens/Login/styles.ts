@@ -16,27 +16,30 @@ export const FormContainer = styled.View`
   width: 100%;
   margin-top: 12px;
   margin-bottom: 68px;
-  gap: 24px;
+  gap: 12px;
 `;
 
 export const ButtonContainer = styled.View`
   width: 100%;
-  gap: 16px;
+  gap: 12px;
 `;
 
-export const SocialLoginText = styled.Text`
-  font-family: ${({ theme }) => theme.fonts.PlusJakartaSansMedium};
+export const RegisterContainer = styled.View`
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 12px;
+`;
+
+export const RegisterText = styled.Text`
+  font-family: ${({ theme }) => theme.fonts.UnageoMedium};
   font-size: ${({ theme }) => theme.fonts.sizeSmall}px;
-  color: ${({ theme }) => theme.colors.placeholder};
+  color: ${({ theme }) => theme.colors.greyLight};
   text-align: center;
 `;
 
-export const SocialLoginButton = styled.TouchableOpacity.attrs({
-  activeOpacity: 0.7,
-})`
-  background-color: ${({ theme }) => theme.colors.white};
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-  align-self: center;
+export const RegisterTextLink = styled(RegisterText)`
+  font-family: ${({ theme }) => theme.fonts.UnageoBold};
+  color: ${({ theme }) => theme.colors.black};
 `;

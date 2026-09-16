@@ -7,11 +7,12 @@ import Toast from "react-native-toast-message";
 export default function RootLayout() {
   return (
     <ThemeProvider>
-      <Stack
-        screenOptions={{
-          header: () => <Header />,
-        }}
-      ></Stack>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen
+          name="index"
+          options={{ headerShown: false, header: () => <Header /> }}
+        />
+      </Stack>
       <Toast visibilityTime={2500} config={toastConfig} />
     </ThemeProvider>
   );
