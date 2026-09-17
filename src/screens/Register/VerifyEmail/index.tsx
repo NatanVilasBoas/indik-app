@@ -15,8 +15,8 @@ import {
 } from "./styles";
 
 const VerifyEmail = ({ handleContinue }: RegisterScreensBaseProps) => {
-  const [token, setToken] = useState<string[]>(() => Array(6).fill(""));
-  const buttonDisabled = token.some((digit) => digit === "");
+  const [token, setToken] = useState<string[]>(() => new Array(6).fill(""));
+  const buttonDisabled = token.includes("") || token.length < 6;
 
   return (
     <Container>
