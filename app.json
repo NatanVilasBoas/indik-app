@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "indik-app",
-    "slug": "indik-app",
+    "name": "Indika",
+    "slug": "Indika",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/app_icon.png",
     "scheme": "indikapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,

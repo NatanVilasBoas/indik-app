@@ -6,6 +6,7 @@ const stepByRoute: Record<string, number> = {
   email: 1,
   "verify-email": 2,
   name: 3,
+  birthdate: 4,
 };
 
 const RegisterLayout = () => {

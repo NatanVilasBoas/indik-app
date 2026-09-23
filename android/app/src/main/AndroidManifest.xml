@@ -25,7 +25,7 @@
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="indikapp"/>
-        <data android:scheme="exp+indik-app"/>
+        <data android:scheme="exp+indika"/>
       </intent-filter>
     </activity>
   </application>
