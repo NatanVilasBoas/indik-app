@@ -30,6 +30,7 @@ const theme = {
   colors: {
     white: "#FFFFFF",
     black: "#000000",
+    blackLight: "#191919",
     primary: "#ADDE0E",
     primaryDark: "#0D512F",
     greyDarkest: "#282323",

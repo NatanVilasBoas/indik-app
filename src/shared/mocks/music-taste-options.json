@@ -1,0 +1,20 @@
+{
+  "options": [
+    {"id": 1, "name": "Pop", "value": "pop"},
+    {"id": 2, "name": "Rock", "value": "rock"},
+    {"id": 3, "name": "Sertanejo", "value": "sertanejo"},
+    {"id": 4, "name": "Hip Hop", "value": "hip_hop"},
+    {"id": 5, "name": "Jazz", "value": "jazz"},
+    {"id": 6, "name": "Classical", "value": "classical"},
+    {"id": 7, "name": "Electronic", "value": "electronic"},
+    {"id": 8, "name": "Country", "value": "country"},
+    {"id": 9, "name": "Reggae", "value": "reggae"},
+    {"id": 10, "name": "Blues", "value": "blues"},
+    {"id": 11, "name": "Metal", "value": "metal"},
+    {"id": 12, "name": "R&B", "value": "rnb"},
+    {"id": 13, "name": "Folk", "value": "folk"},
+    {"id": 14, "name": "Latin", "value": "latin"},
+    {"id": 15, "name": "Punk", "value": "punk"},
+    {"id": 16, "name": "Soul", "value": "soul"}
+  ]
+}

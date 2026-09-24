@@ -11,7 +11,9 @@ import EyeOpenIcon from "../../../assets/icons/EyeOpenIcon";
 import { GoogleIcon } from "../../../assets/icons/GoogleIcon";
 import LinkIcon from "../../../assets/icons/LinkIcon";
 import LockThinIcon from "../../../assets/icons/LockThinIcon";
+import PlusIcon from "../../../assets/icons/PlusIcon";
 import SearchIcon from "../../../assets/icons/SearchIcon";
+import SearchIndikaIcon from "../../../assets/icons/SearchIndikaIcon";
 
 const iconRegistry = {
   clear: ClearIcon,
@@ -21,11 +23,13 @@ const iconRegistry = {
   eyeOpen: EyeOpenIcon,
   eyeClose: EyeCloseIcon,
   search: SearchIcon,
+  searchIndika: SearchIndikaIcon,
   link: LinkIcon,
   check: CheckIcon,
   error: ErrorIcon,
   google: GoogleIcon,
   apple: AppleIcon,
+  plus: PlusIcon,
 };
 
 export interface IconProps {

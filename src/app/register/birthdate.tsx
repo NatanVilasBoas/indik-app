@@ -6,7 +6,7 @@ const RegisterBirthDateRoute = () => {
   const router = useRouter();
 
   const handleContinue = () => {
-    // router.push("/register/verify-email");
+    router.push("/register/music-taste");
   };
 
   return <RegisterBirthDate handleContinue={handleContinue} />;
