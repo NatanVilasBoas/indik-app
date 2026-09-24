@@ -2,94 +2,69 @@ import BaseInput from "@/components/BaseInput";
 import CTAButton from "@/components/CTAButton";
 import Icon from "@/components/Icon";
 import { RegisterScreensBaseProps } from "@/shared/interfaces/registerScreens";
-import React, { useState } from "react";
+import { formatBirthDate } from "@/shared/utils/formatters";
+import React from "react";
+import { Controller, useForm } from "react-hook-form";
 import { Text, View } from "react-native";
 import * as yup from "yup";
+import { birthDateSchema } from "./schema";
 import { Container, Title } from "./styles";
 
-const birthDateSchema = yup.object({
-  birthDate: yup
-    .date()
-    .transform((value, originalValue) => {
-      if (!originalValue || typeof originalValue !== "string") {
-        return value;
-      }
+interface BirthDateFormValues {
+  birthDate: string;
+}
 
-      const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(originalValue);
+const birthDateResolver = async (values: BirthDateFormValues) => {
+  try {
+    const validatedValues = await birthDateSchema.validate(values, {
+      abortEarly: false,
+    });
 
-      if (!match) {
-        return new Date("");
-      }
+    return {
+      values: validatedValues,
+      errors: {},
+    };
+  } catch (error) {
+    if (!(error instanceof yup.ValidationError)) {
+      return { values: {}, errors: {} };
+    }
 
-      const [, dayString, monthString, yearString] = match;
-      const day = Number(dayString);
-      const month = Number(monthString);
-      const year = Number(yearString);
+    return {
+      values: {},
+      errors: error.inner.reduce(
+        (acc, currentError) => {
+          if (currentError.path) {
+            acc[currentError.path] = {
+              type: currentError.type ?? "validation",
+              message: currentError.message,
+            };
+          }
 
-      const date = new Date(year, month - 1, day);
-
-      if (
-        date.getFullYear() !== year ||
-        date.getMonth() !== month - 1 ||
-        date.getDate() !== day
-      ) {
-        return new Date("");
-      }
-
-      return date;
-    })
-    .typeError("Data inválida")
-    .min(
-      new Date(
-        new Date().getFullYear() - 100,
-        new Date().getMonth(),
-        new Date().getDate(),
+          return acc;
+        },
+        {} as Record<string, { type: string; message: string }>,
       ),
-      "A data não pode ser superior a 100 anos",
-    )
-    .max(new Date(), "A data não pode ser futura")
-    .required("Informe sua data de nascimento"),
-});
+    };
+  }
+};
 
 const RegisterBirthDate = ({ handleContinue }: RegisterScreensBaseProps) => {
-  const [birthDate, setBirthDate] = useState("");
-  const [error, setError] = useState<string | undefined>();
+  const {
+    control,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm<BirthDateFormValues>({
+    defaultValues: { birthDate: "" },
+    mode: "onBlur",
+    resolver: birthDateResolver,
+  });
 
-  const validateBirthDate = async (value: string) => {
-    try {
-      await birthDateSchema.validate({ birthDate: value });
-      setError(undefined);
-      return true;
-    } catch (validationError) {
-      if (validationError instanceof yup.ValidationError) {
-        setError(validationError.message);
-      }
-      return false;
-    }
-  };
+  const birthDateValue = watch("birthDate") || "";
+  const errorMessage = errors.birthDate?.message;
+  const buttonDisabled = birthDateValue.length !== 10 || !!errorMessage;
 
-  const handleBirthDateChange = (value: string) => {
-    const numbersOnly = value.replace(/\D/g, "").slice(0, 8);
-
-    let maskedValue = numbersOnly;
-
-    if (numbersOnly.length > 4) {
-      maskedValue = `${numbersOnly.slice(0, 2)}/${numbersOnly.slice(2, 4)}/${numbersOnly.slice(4)}`;
-    } else if (numbersOnly.length > 2) {
-      maskedValue = `${numbersOnly.slice(0, 2)}/${numbersOnly.slice(2)}`;
-    }
-
-    setBirthDate(maskedValue);
-    setError(undefined);
-  };
-
-  const buttonDisabled = birthDate.length !== 10 || !!error;
-
-  const handleSubmit = async () => {
-    const isValid = await validateBirthDate(birthDate);
-
-    if (!isValid) return;
-
+  const onSubmit = () => {
     handleContinue();
   };
 
@@ -98,16 +73,23 @@ const RegisterBirthDate = ({ handleContinue }: RegisterScreensBaseProps) => {
       <Title>Informe sua data de nascimento</Title>
 
       <View style={{ marginTop: 32 }}>
-        <BaseInput
-          placeholder="00/00/0000"
-          value={birthDate}
-          onChangeText={handleBirthDateChange}
-          keyboardType="number-pad"
+        <Controller
+          control={control}
+          name="birthDate"
+          render={({ field }) => (
+            <BaseInput
+              placeholder="00/00/0000"
+              value={field.value}
+              onChangeText={(value) => field.onChange(formatBirthDate(value))}
+              onBlur={field.onBlur}
+              keyboardType="number-pad"
+            />
+          )}
         />
-        <Text style={{ color: "red", marginTop: 4 }}>{error}</Text>
+        <Text style={{ color: "red", marginTop: 4 }}>{errorMessage}</Text>
       </View>
 
-      <CTAButton disabled={buttonDisabled} onPress={handleSubmit}>
+      <CTAButton disabled={buttonDisabled} onPress={handleSubmit(onSubmit)}>
         <Icon
           name="arrowRight"
           color={buttonDisabled ? "white" : "primaryDark"}
