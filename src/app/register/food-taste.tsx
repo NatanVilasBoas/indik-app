@@ -6,7 +6,7 @@ const FoodTasteRoute = () => {
   const router = useRouter();
 
   const handleContinue = () => {
-    router.push("/register/food-taste");
+    router.push("/register/drink-taste");
   };
 
   return <RegisterFoodTaste handleContinue={handleContinue} />;

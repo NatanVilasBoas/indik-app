@@ -1,0 +1,15 @@
+{
+  "options": [
+    {"id": 1, "name": "Alcoólicas", "value": "alcoholic"},
+    {"id": 2, "name": "Não alcoólicas", "value": "non-alcoholic"},
+    {"id": 3, "name": "Cervejas", "value": "beers"},
+    {"id": 4, "name": "Vinhos", "value": "wines"},
+    {"id": 5, "name": "Destilados", "value": "spirits"},
+    {"id": 6, "name": "Coquetéis", "value": "cocktails"},
+    {"id": 7, "name": "Sucos e smoothies", "value": "juices-smoothies"},
+    {"id": 8, "name": "Chás e cafés", "value": "teas-coffees"},
+    {"id": 9, "name": "Milkshakes", "value": "milkshakes"},
+    {"id": 10, "name": "Refrigerantes", "value": "soft-drinks"},
+    {"id": 12, "name": "Energéticos", "value": "energy-drinks"}
+  ]
+}
