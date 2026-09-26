@@ -16,12 +16,19 @@ export const TitleBold = styled.Text`
   font-family: ${({ theme }) => theme.fonts.UnageoBold};
 `;
 
-export const OptionsContainer = styled.View`
+export const OptionsContainer = styled.ScrollView.attrs({
+  showsVerticalScrollIndicator: false,
+  contentContainerStyle: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    columnGap: 12,
+    rowGap: 12,
+    paddingBottom: 16,
+  },
+})`
+  flex: 1;
   margin-top: 16px;
   padding-top: 16px;
   border-top-width: 1.6px;
   border-top-color: ${({ theme }) => theme.colors.greyLight};
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 12px;
 `;

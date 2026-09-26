@@ -21,5 +21,5 @@ export const Label = styled.Text<ContainerProps>`
   color: ${({ theme, selected }) =>
     selected ? theme.colors.white : theme.colors.black};
   font-family: ${({ theme }) => theme.fonts.UnageoMedium};
-  font-size: ${({ theme }) => theme.fonts.sizeSmall};
+  font-size: ${({ theme }) => theme.fonts.sizeSmall}px;
 `;
