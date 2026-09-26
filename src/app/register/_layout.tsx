@@ -10,6 +10,7 @@ const stepByRoute: Record<string, number> = {
   "music-taste": 5,
   "food-taste": 6,
   "drink-taste": 7,
+  "freetime-taste": 8,
 };
 
 const RegisterLayout = () => {
@@ -20,7 +21,7 @@ const RegisterLayout = () => {
   const currentStep = stepByRoute[currentRoute] ?? 1;
 
   return (
-    <RegisterScreen currentStep={currentStep} totalSteps={7}>
+    <RegisterScreen currentStep={currentStep} totalSteps={8}>
       <Stack
         screenOptions={{
           headerShown: false,
