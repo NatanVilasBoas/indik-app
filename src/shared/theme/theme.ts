@@ -36,6 +36,7 @@ const theme = {
     greyDarkest: "#282323",
     greyLight: "#E5E5E5",
     greyLight2: "#F2F2F2",
+    greyLight3: "#D0D5DD",
     grey: "#8995A6",
     greyMedium: "#666666",
     greyMedium2: "#9C9C9C",

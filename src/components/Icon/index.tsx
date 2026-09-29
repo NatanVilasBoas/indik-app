@@ -4,6 +4,7 @@ import { AppleIcon } from "../../../assets/icons/AppleIcon";
 import { ArrowLeftIcon } from "../../../assets/icons/ArrowLeftIcon";
 import { ArrowRightIcon } from "../../../assets/icons/ArrowRightIcon";
 import { CheckIcon } from "../../../assets/icons/CheckIcon";
+import CheckRoundedIcon from "../../../assets/icons/CheckRoundedIcon";
 import { ClearIcon } from "../../../assets/icons/ClearIcon";
 import { ErrorIcon } from "../../../assets/icons/ErrorIcon";
 import EyeCloseIcon from "../../../assets/icons/EyeCloseIcon";
@@ -26,6 +27,7 @@ const iconRegistry = {
   searchIndika: SearchIndikaIcon,
   link: LinkIcon,
   check: CheckIcon,
+  checkRounded: CheckRoundedIcon,
   error: ErrorIcon,
   google: GoogleIcon,
   apple: AppleIcon,

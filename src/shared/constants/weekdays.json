@@ -1,0 +1,11 @@
+{
+  "options": [
+    {"id": 1, "name": "Segunda-feira", "value": "monday"},
+    {"id": 2, "name": "Terça-feira", "value": "tuesday"},
+    {"id": 3, "name": "Quarta-feira", "value": "wednesday"},
+    {"id": 4, "name": "Quinta-feira", "value": "thursday"},
+    {"id": 5, "name": "Sexta-feira", "value": "friday"},
+    {"id": 6, "name": "Sábado", "value": "saturday"},
+    {"id": 7, "name": "Domingo", "value": "sunday"}
+  ]
+}

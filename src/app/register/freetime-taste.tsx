@@ -6,7 +6,7 @@ const FreeTimeTasteRoute = () => {
   const router = useRouter();
 
   const handleContinue = () => {
-    router.push("/register/food-taste");
+    router.push("/register/weekdays-preferences");
   };
 
   return <RegisterFreeTimeTaste handleContinue={handleContinue} />;
