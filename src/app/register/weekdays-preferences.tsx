@@ -6,7 +6,7 @@ const WeekDaysPreferencesRoute = () => {
   const router = useRouter();
 
   const handleContinue = () => {
-    router.push("/register/food-taste");
+    router.push("/register/password");
   };
 
   return <RegisterWeekDays handleContinue={handleContinue} />;
