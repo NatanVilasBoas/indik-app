@@ -13,7 +13,6 @@ const RegisterEmail = ({ handleContinue }: RegisterScreensBaseProps) => {
   const [email, setEmail] = useState("");
   const { registerData } = useSelector((state: RootState) => state.register);
   const dispatch = useDispatch();
-  console.log("registerData", registerData);
 
   const buttonDisabled = !email.includes("@") || !email.includes(".");
 

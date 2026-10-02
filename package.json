@@ -53,6 +53,8 @@
     "@types/react": "~19.1.0",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~10.0.0",
+    "reactotron-react-native": "^5.3.1",
+    "reactotron-redux": "^3.2.1",
     "typescript": "~5.9.2"
   },
   "private": true
