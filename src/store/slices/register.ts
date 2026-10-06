@@ -24,9 +24,12 @@ export const RegisterSlice = createSlice({
   reducers: {
     setRegisterData: (
       state,
-      { payload }: PayloadAction<RegisterState["registerData"]>,
+      { payload }: PayloadAction<Partial<RegisterState["registerData"]>>,
     ) => {
-      state.registerData = payload;
+      state.registerData = { ...state.registerData, ...payload };
+    },
+    clearRegisterData: (state) => {
+      state.registerData = initialState.registerData;
     },
   },
 });

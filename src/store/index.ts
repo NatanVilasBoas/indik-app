@@ -7,7 +7,6 @@ export const store = configureStore({
   },
   enhancers: (getDefaultEnhancers) => {
     if (__DEV__) {
-      console.log("Configuring store with Reactotron enhancer");
       // Keep the development-only debugger out of production bundles.
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const reactotron = require("../devtools/ReactotronConfig").default;

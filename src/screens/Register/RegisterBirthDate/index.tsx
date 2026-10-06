@@ -3,9 +3,11 @@ import CTAButton from "@/components/CTAButton";
 import Icon from "@/components/Icon";
 import { RegisterScreensBaseProps } from "@/shared/interfaces/registerScreens";
 import { formatBirthDate } from "@/shared/utils/formatters";
+import { RegisterActions } from "@/store/slices/register";
 import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Text, View } from "react-native";
+import { useDispatch } from "react-redux";
 import * as yup from "yup";
 import { birthDateSchema } from "./schema";
 import { Container, Title } from "./styles";
@@ -49,6 +51,7 @@ const birthDateResolver = async (values: BirthDateFormValues) => {
 };
 
 const RegisterBirthDate = ({ handleContinue }: RegisterScreensBaseProps) => {
+  const dispatch = useDispatch();
   const {
     control,
     handleSubmit,
@@ -65,6 +68,11 @@ const RegisterBirthDate = ({ handleContinue }: RegisterScreensBaseProps) => {
   const buttonDisabled = birthDateValue.length !== 10 || !!errorMessage;
 
   const onSubmit = () => {
+    dispatch(
+      RegisterActions.setRegisterData({
+        birthDate: birthDateValue,
+      }),
+    );
     handleContinue();
   };
 

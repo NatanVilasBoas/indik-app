@@ -2,17 +2,15 @@ import BaseInput from "@/components/BaseInput";
 import CTAButton from "@/components/CTAButton";
 import Icon from "@/components/Icon";
 import { RegisterScreensBaseProps } from "@/shared/interfaces/registerScreens";
-import { RootState } from "@/store";
 import { RegisterActions } from "@/store/slices/register";
 import React, { useState } from "react";
 import { View } from "react-native";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Container, OptionButton, OptionButtonText, Title } from "./styles";
 
 const RegisterEmail = ({ handleContinue }: RegisterScreensBaseProps) => {
-  const [email, setEmail] = useState("");
-  const { registerData } = useSelector((state: RootState) => state.register);
   const dispatch = useDispatch();
+  const [email, setEmail] = useState("");
 
   const buttonDisabled = !email.includes("@") || !email.includes(".");
 
@@ -22,7 +20,7 @@ const RegisterEmail = ({ handleContinue }: RegisterScreensBaseProps) => {
   };
 
   const handleContinuePress = () => {
-    dispatch(RegisterActions.setRegisterData({ ...registerData, email }));
+    dispatch(RegisterActions.setRegisterData({ email }));
     handleContinue();
   };
 

@@ -1,10 +1,13 @@
 import BaseButton from "@/components/BaseButton";
 import BaseInput from "@/components/BaseInput";
 import BasePasswordInput from "@/components/BasePasswordInput";
-import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import { RootState } from "@/store";
+import { RegisterActions } from "@/store/slices/register";
+import { useFocusEffect, useRouter } from "expo-router";
+import React, { useCallback, useState } from "react";
 import { Image, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
+import { useDispatch, useSelector } from "react-redux";
 import {
   ButtonContainer,
   Container,
@@ -16,8 +19,19 @@ import {
 } from "./styles";
 
 const Login = () => {
+  const { registerData } = useSelector((state: RootState) => state.register);
+  const dispatch = useDispatch();
   const [email, setEmail] = useState("");
   const router = useRouter();
+
+  useFocusEffect(
+    useCallback(() => {
+      //check if user cancel register flow, to clear register data
+      if (registerData.email !== "") {
+        dispatch(RegisterActions.clearRegisterData());
+      }
+    }, [registerData, dispatch]),
+  );
 
   const handleLogin = () => {
     Toast.show({

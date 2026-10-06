@@ -4,11 +4,14 @@ import CTAButton from "@/components/CTAButton";
 import Icon from "@/components/Icon";
 import { RegisterScreensBaseProps } from "@/shared/interfaces/registerScreens";
 import foodOptions from "@/shared/mocks/food-taste-options.json";
+import { RegisterActions } from "@/store/slices/register";
 import React from "react";
 import { View } from "react-native";
+import { useDispatch } from "react-redux";
 import { Container, OptionsContainer, Title, TitleBold } from "./styles";
 
 const RegisterFoodTaste = ({ handleContinue }: RegisterScreensBaseProps) => {
+  const dispatch = useDispatch();
   const [searchText, setSearchText] = React.useState("");
   const [selectedItens, setSelectedItens] = React.useState<string[]>([]);
   const [filteredOptions, setFilteredOptions] = React.useState(
@@ -30,6 +33,15 @@ const RegisterFoodTaste = ({ handleContinue }: RegisterScreensBaseProps) => {
         option.name.toLowerCase().includes(text.toLowerCase()),
       ),
     );
+  };
+
+  const handleContinuePress = () => {
+    dispatch(
+      RegisterActions.setRegisterData({
+        foodPreferences: selectedItens,
+      }),
+    );
+    handleContinue();
   };
 
   const buttonDisabled = selectedItens.length === 0;
@@ -59,7 +71,7 @@ const RegisterFoodTaste = ({ handleContinue }: RegisterScreensBaseProps) => {
           />
         ))}
       </OptionsContainer>
-      <CTAButton onPress={handleContinue} disabled={buttonDisabled}>
+      <CTAButton onPress={handleContinuePress} disabled={buttonDisabled}>
         <Icon
           name="arrowRight"
           color={buttonDisabled ? "white" : "primaryDark"}

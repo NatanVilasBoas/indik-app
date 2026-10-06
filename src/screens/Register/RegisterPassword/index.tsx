@@ -2,7 +2,9 @@ import BasePasswordInput from "@/components/BasePasswordInput";
 import CTAButton from "@/components/CTAButton";
 import Icon from "@/components/Icon";
 import { RegisterScreensBaseProps } from "@/shared/interfaces/registerScreens";
+import { RegisterActions } from "@/store/slices/register";
 import React, { useMemo, useState } from "react";
+import { useDispatch } from "react-redux";
 import {
   Container,
   InputContainer,
@@ -17,7 +19,17 @@ import {
 } from "./styles";
 
 const RegisterPassword = ({ handleContinue }: RegisterScreensBaseProps) => {
+  const dispatch = useDispatch();
   const [name, setName] = useState("");
+
+  const handleContinuePress = () => {
+    dispatch(
+      RegisterActions.setRegisterData({
+        password: name,
+      }),
+    );
+    handleContinue();
+  };
 
   const hasMinLength = name.length >= 8;
   const hasSpecialCharacter = /[!@#$%]/.test(name);
@@ -73,7 +85,7 @@ const RegisterPassword = ({ handleContinue }: RegisterScreensBaseProps) => {
           <RequiredTextBold>2</RequiredTextBold> números
         </RequiredText>
       </RequiredContainer>
-      <CTAButton disabled={buttonDisabled} onPress={handleContinue}>
+      <CTAButton disabled={buttonDisabled} onPress={handleContinuePress}>
         <Icon
           name="arrowRight"
           color={buttonDisabled ? "white" : "primaryDark"}

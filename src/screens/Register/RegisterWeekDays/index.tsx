@@ -3,10 +3,13 @@ import CTAButton from "@/components/CTAButton";
 import Icon from "@/components/Icon";
 import weekDaysOptions from "@/shared/constants/weekdays.json";
 import { RegisterScreensBaseProps } from "@/shared/interfaces/registerScreens";
+import { RegisterActions } from "@/store/slices/register";
 import React, { useState } from "react";
+import { useDispatch } from "react-redux";
 import { Container, DaysContainer, Title, TitleBold } from "./styles";
 
 const RegisterWeekDays = ({ handleContinue }: RegisterScreensBaseProps) => {
+  const dispatch = useDispatch();
   const [checkedDays, setCheckedDays] = useState<string[]>([]);
   const buttonDisabled = !checkedDays.length;
   const weekDays = [...weekDaysOptions.options].reverse();
@@ -17,6 +20,15 @@ const RegisterWeekDays = ({ handleContinue }: RegisterScreensBaseProps) => {
     } else {
       setCheckedDays([...checkedDays, day]);
     }
+  };
+
+  const handleContinuePress = () => {
+    dispatch(
+      RegisterActions.setRegisterData({
+        weekDayPreferences: checkedDays,
+      }),
+    );
+    handleContinue();
   };
 
   return (
@@ -35,7 +47,7 @@ const RegisterWeekDays = ({ handleContinue }: RegisterScreensBaseProps) => {
           />
         ))}
       </DaysContainer>
-      <CTAButton onPress={handleContinue} disabled={buttonDisabled}>
+      <CTAButton onPress={handleContinuePress} disabled={buttonDisabled}>
         <Icon
           name="arrowRight"
           color={buttonDisabled ? "white" : "primaryDark"}

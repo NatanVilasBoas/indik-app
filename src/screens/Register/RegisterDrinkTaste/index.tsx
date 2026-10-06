@@ -3,10 +3,13 @@ import CTAButton from "@/components/CTAButton";
 import Icon from "@/components/Icon";
 import { RegisterScreensBaseProps } from "@/shared/interfaces/registerScreens";
 import drinkOptions from "@/shared/mocks/drink-taste-options.json";
+import { RegisterActions } from "@/store/slices/register";
 import React from "react";
+import { useDispatch } from "react-redux";
 import { Container, OptionsContainer, Title, TitleBold } from "./styles";
 
 const RegisterDrinkTaste = ({ handleContinue }: RegisterScreensBaseProps) => {
+  const dispatch = useDispatch();
   const [selectedItens, setSelectedItens] = React.useState<string[]>([]);
 
   const handleSelectItem = (item: string) => {
@@ -15,6 +18,15 @@ const RegisterDrinkTaste = ({ handleContinue }: RegisterScreensBaseProps) => {
     } else {
       setSelectedItens([...selectedItens, item]);
     }
+  };
+
+  const handleContinuePress = () => {
+    dispatch(
+      RegisterActions.setRegisterData({
+        drinkPreferences: selectedItens,
+      }),
+    );
+    handleContinue();
   };
 
   const buttonDisabled = selectedItens.length === 0;
@@ -34,7 +46,7 @@ const RegisterDrinkTaste = ({ handleContinue }: RegisterScreensBaseProps) => {
           />
         ))}
       </OptionsContainer>
-      <CTAButton onPress={handleContinue} disabled={buttonDisabled}>
+      <CTAButton onPress={handleContinuePress} disabled={buttonDisabled}>
         <Icon
           name="arrowRight"
           color={buttonDisabled ? "white" : "primaryDark"}
