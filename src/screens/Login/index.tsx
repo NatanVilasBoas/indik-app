@@ -4,10 +4,11 @@ import BasePasswordInput from "@/components/BasePasswordInput";
 import { RootState } from "@/store";
 import { RegisterActions } from "@/store/slices/register";
 import { useFocusEffect, useRouter } from "expo-router";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Image, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
 import { useDispatch, useSelector } from "react-redux";
+import Loading from "../Loading";
 import {
   ButtonContainer,
   Container,
@@ -20,6 +21,7 @@ import {
 
 const Login = () => {
   const { registerData } = useSelector((state: RootState) => state.register);
+  const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
   const [email, setEmail] = useState("");
   const router = useRouter();
@@ -38,11 +40,26 @@ const Login = () => {
       type: "success",
       text1: "Login realizado com sucesso!",
     });
+    setLoading(true);
   };
+
+  useEffect(() => {
+    if (loading) {
+      // Simulate a login process
+      setTimeout(() => {
+        setLoading(false);
+        // router.push("/authenticated/home");
+      }, 3000);
+    }
+  }, [loading, router]);
 
   const handleRegister = () => {
     router.push("/register");
   };
+
+  if (loading) {
+    return <Loading />;
+  }
 
   return (
     <Container>
