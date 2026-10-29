@@ -26,11 +26,12 @@ const Home = () => {
             width: "100%",
             height: "67%",
           }}
-        />
-        <BottomBackground />
-        <TopContent>
-          <Text>Welcome to the Home Screen</Text>
-        </TopContent>
+        >
+          <TopContent>
+            <Text>Welcome to the Home Screen</Text>
+          </TopContent>
+        </LinearGradient>
+        <BottomBackground></BottomBackground>
       </Container>
     </SafeAreaView>
   );

@@ -10,6 +10,8 @@ import { ErrorIcon } from "../../../assets/icons/ErrorIcon";
 import EyeCloseIcon from "../../../assets/icons/EyeCloseIcon";
 import EyeOpenIcon from "../../../assets/icons/EyeOpenIcon";
 import { GoogleIcon } from "../../../assets/icons/GoogleIcon";
+import HomeIcon from "../../../assets/icons/HomeIcon";
+import HomeIconFill from "../../../assets/icons/HomeIconFill";
 import LinkIcon from "../../../assets/icons/LinkIcon";
 import LockThinIcon from "../../../assets/icons/LockThinIcon";
 import PlusIcon from "../../../assets/icons/PlusIcon";
@@ -32,6 +34,8 @@ const iconRegistry = {
   google: GoogleIcon,
   apple: AppleIcon,
   plus: PlusIcon,
+  home: HomeIcon,
+  homeFill: HomeIconFill,
 };
 
 export interface IconProps {

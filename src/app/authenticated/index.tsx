@@ -1,7 +1,6 @@
-import { Redirect } from "expo-router";
-
+import Home from "@/screens/Authenticated/Home";
 const AuthenticatedIndex = () => {
-  return <Redirect href="/authenticated/home" />;
+  return <Home />;
 };
 
 export default AuthenticatedIndex;
