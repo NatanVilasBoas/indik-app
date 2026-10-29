@@ -48,7 +48,7 @@ const Login = () => {
       // Simulate a login process
       setTimeout(() => {
         setLoading(false);
-        // router.push("/authenticated/home");
+        router.push("/authenticated/home");
       }, 3000);
     }
   }, [loading, router]);

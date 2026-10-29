@@ -45,6 +45,8 @@ const theme = {
     error: "#F23232",
     error2: "#FF0F6F",
     warning: "#FAB218",
+    primaryBlue: "#3F5DD5",
+    primaryBlueLight: "#B7C3EF",
   },
   metrics: {
     safeMargin: 8,
