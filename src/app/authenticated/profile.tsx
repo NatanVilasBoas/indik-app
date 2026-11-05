@@ -1,12 +1,12 @@
 import React from "react";
 import { Text, View } from "react-native";
 
-const second = () => {
+const profile = () => {
   return (
     <View>
-      <Text>second</Text>
+      <Text>profile</Text>
     </View>
   );
 };
 
-export default second;
+export default profile;

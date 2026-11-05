@@ -14,7 +14,11 @@ import HomeIcon from "../../../assets/icons/HomeIcon";
 import HomeIconFill from "../../../assets/icons/HomeIconFill";
 import LinkIcon from "../../../assets/icons/LinkIcon";
 import LockThinIcon from "../../../assets/icons/LockThinIcon";
+import { MapFillIcon } from "../../../assets/icons/MapFillIcon";
+import { MapIcon } from "../../../assets/icons/MapIcon";
 import PlusIcon from "../../../assets/icons/PlusIcon";
+import { ProfileFillIcon } from "../../../assets/icons/ProfileFillIcon";
+import { ProfileIcon } from "../../../assets/icons/ProfileIcon";
 import SearchIcon from "../../../assets/icons/SearchIcon";
 import SearchIndikaIcon from "../../../assets/icons/SearchIndikaIcon";
 
@@ -36,6 +40,10 @@ const iconRegistry = {
   plus: PlusIcon,
   home: HomeIcon,
   homeFill: HomeIconFill,
+  map: MapIcon,
+  mapFill: MapFillIcon,
+  profile: ProfileIcon,
+  profileFill: ProfileFillIcon,
 };
 
 export interface IconProps {
