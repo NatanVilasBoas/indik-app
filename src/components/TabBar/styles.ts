@@ -25,6 +25,8 @@ export const CustomTabBarLabel = styled.Text`
   font-size: ${({ theme }) => theme.fonts.sizeSmall}px;
   font-family: ${({ theme }) => theme.fonts.DMSansMedium};
   color: ${({ theme, accessibilityState }) =>
-    accessibilityState?.selected ? theme.colors.black : theme.colors.greyLight};
+    accessibilityState?.selected
+      ? theme.colors.black
+      : theme.colors.greyMedium3};
   margin-top: 4px;
 `;
