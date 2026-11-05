@@ -22,6 +22,7 @@ const theme = {
     UnageoMedium: "UnageoMedium",
     UnageoRegular: "UnageoRegular",
     UnageoSemiBold: "UnageoSemiBold",
+    sizeExtraLarge: 20,
     sizeLarge: 18,
     sizeMedium: 16,
     sizeSmall: 14,

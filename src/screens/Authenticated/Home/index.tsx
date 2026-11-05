@@ -1,9 +1,18 @@
+import Icon from "@/components/Icon";
+import TextLogo from "@/components/TextLogo";
 import theme from "@/shared/theme/theme";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
-import { Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { BottomBackground, Container, TopContent } from "./styles";
+import {
+  BottomBackground,
+  Container,
+  Subtitle,
+  Title,
+  TopContent,
+  TopIconRow,
+  TopRow,
+} from "./styles";
 
 const Home = () => {
   return (
@@ -28,7 +37,15 @@ const Home = () => {
           }}
         >
           <TopContent>
-            <Text>Welcome to the Home Screen</Text>
+            <TopRow>
+              <TextLogo />
+              <TopIconRow>
+                <Icon name="profileFill" color="white" size={20} />
+                <Icon name="bell" color="white" size={18} />
+              </TopIconRow>
+            </TopRow>
+            <Title>Melhores de Botucatu</Title>
+            <Subtitle>Recomendações baseadas na sua manhã</Subtitle>
           </TopContent>
         </LinearGradient>
         <BottomBackground></BottomBackground>

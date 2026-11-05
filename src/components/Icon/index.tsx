@@ -3,6 +3,7 @@ import { Pressable, StyleProp, View, ViewStyle } from "react-native";
 import { AppleIcon } from "../../../assets/icons/AppleIcon";
 import { ArrowLeftIcon } from "../../../assets/icons/ArrowLeftIcon";
 import { ArrowRightIcon } from "../../../assets/icons/ArrowRightIcon";
+import BellIcon from "../../../assets/icons/BellIcon";
 import { CheckIcon } from "../../../assets/icons/CheckIcon";
 import CheckRoundedIcon from "../../../assets/icons/CheckRoundedIcon";
 import { ClearIcon } from "../../../assets/icons/ClearIcon";
@@ -14,6 +15,7 @@ import HomeIcon from "../../../assets/icons/HomeIcon";
 import HomeIconFill from "../../../assets/icons/HomeIconFill";
 import LinkIcon from "../../../assets/icons/LinkIcon";
 import LockThinIcon from "../../../assets/icons/LockThinIcon";
+import { LogoTextIcon } from "../../../assets/icons/LogoTextIcon";
 import { MapFillIcon } from "../../../assets/icons/MapFillIcon";
 import { MapIcon } from "../../../assets/icons/MapIcon";
 import PlusIcon from "../../../assets/icons/PlusIcon";
@@ -44,6 +46,8 @@ const iconRegistry = {
   mapFill: MapFillIcon,
   profile: ProfileIcon,
   profileFill: ProfileFillIcon,
+  logoText: LogoTextIcon,
+  bell: BellIcon,
 };
 
 export interface IconProps {
