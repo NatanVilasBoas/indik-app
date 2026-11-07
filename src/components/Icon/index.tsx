@@ -10,6 +10,7 @@ import { ClearIcon } from "../../../assets/icons/ClearIcon";
 import { ErrorIcon } from "../../../assets/icons/ErrorIcon";
 import EyeCloseIcon from "../../../assets/icons/EyeCloseIcon";
 import EyeOpenIcon from "../../../assets/icons/EyeOpenIcon";
+import FilterIcon from "../../../assets/icons/FilterIcon";
 import { GoogleIcon } from "../../../assets/icons/GoogleIcon";
 import HomeIcon from "../../../assets/icons/HomeIcon";
 import HomeIconFill from "../../../assets/icons/HomeIconFill";
@@ -48,6 +49,7 @@ const iconRegistry = {
   profileFill: ProfileFillIcon,
   logoText: LogoTextIcon,
   bell: BellIcon,
+  filter: FilterIcon,
 };
 
 export interface IconProps {

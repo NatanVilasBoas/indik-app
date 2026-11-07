@@ -4,8 +4,10 @@ import theme from "@/shared/theme/theme";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
+import SearchInput from "./components/SearchInput";
 import {
   BottomBackground,
+  BottomContent,
   Container,
   Subtitle,
   Title,
@@ -35,20 +37,26 @@ const Home = () => {
             width: "100%",
             height: "67%",
           }}
-        >
-          <TopContent>
-            <TopRow>
-              <TextLogo />
-              <TopIconRow>
-                <Icon name="profileFill" color="white" size={20} />
-                <Icon name="bell" color="white" size={18} />
-              </TopIconRow>
-            </TopRow>
-            <Title>Melhores de Botucatu</Title>
-            <Subtitle>Recomendações baseadas na sua manhã</Subtitle>
-          </TopContent>
-        </LinearGradient>
-        <BottomBackground></BottomBackground>
+        />
+        <BottomBackground />
+        <TopContent>
+          <TopRow>
+            <TextLogo />
+            <TopIconRow>
+              <Icon name="profileFill" color="white" size={20} />
+              <Icon name="bell" color="white" size={18} />
+            </TopIconRow>
+          </TopRow>
+          <Title>Melhores de Botucatu</Title>
+          <Subtitle>Recomendações baseadas na sua manhã</Subtitle>
+        </TopContent>
+        <BottomContent>
+          <SearchInput
+            onChangeText={() => {}}
+            value=""
+            placeholder="Busque o que fazer aqui"
+          />
+        </BottomContent>
       </Container>
     </SafeAreaView>
   );

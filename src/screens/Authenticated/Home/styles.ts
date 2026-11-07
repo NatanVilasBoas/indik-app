@@ -3,6 +3,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { styled } from "styled-components/native";
 
 export const Container = styled.ScrollView.attrs({
+  bounces: false,
   contentContainerStyle: {
     flex: 1,
   },
@@ -55,4 +56,15 @@ export const BottomBackground = styled.View`
   background-color: ${({ theme }) => theme.colors.white};
   height: 35%;
   width: 100%;
+`;
+
+export const BottomContent = styled.View`
+  position: absolute;
+  bottom: 0;
+  padding: 16px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  height: 41%;
 `;

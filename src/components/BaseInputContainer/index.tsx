@@ -1,5 +1,5 @@
 import React from "react";
-import { View } from "react-native";
+import { View, ViewStyle } from "react-native";
 import {
   Container,
   Content,
@@ -19,6 +19,7 @@ interface BaseInputProps {
   focused?: boolean;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
+  containerStyle?: ViewStyle;
 }
 
 export default function BaseInputContainer({
@@ -30,6 +31,7 @@ export default function BaseInputContainer({
   focused = false,
   leftIcon,
   rightIcon,
+  containerStyle,
 }: BaseInputProps) {
   return (
     <View>
@@ -39,7 +41,7 @@ export default function BaseInputContainer({
           {required && <RedLabelText> *</RedLabelText>}
         </LabelText>
       )}
-      <Container disabled={disabled} focused={focused}>
+      <Container disabled={disabled} focused={focused} style={containerStyle}>
         {leftIcon && <LeftIconContainer>{leftIcon}</LeftIconContainer>}
         <Content>{children}</Content>
         {rightIcon && <RightIconContainer>{rightIcon}</RightIconContainer>}

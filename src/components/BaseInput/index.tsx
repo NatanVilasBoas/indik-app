@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { TextInputProps } from "react-native";
+import { TextInputProps, ViewStyle } from "react-native";
 import BaseInputContainer from "../BaseInputContainer";
 import Icon from "../Icon";
 import { StyledInput } from "./styles";
@@ -11,6 +11,8 @@ interface BaseInputProps extends TextInputProps {
   disabled?: boolean;
   showLockIcon?: boolean;
   leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+  containerStyle?: ViewStyle;
 }
 
 export default function BaseInput({
@@ -21,6 +23,8 @@ export default function BaseInput({
   onChangeText,
   disabled = false,
   leftIcon,
+  rightIcon,
+  containerStyle,
   showLockIcon = true,
   ...props
 }: BaseInputProps) {
@@ -40,15 +44,20 @@ export default function BaseInput({
       disabled={disabled}
       focused={isFocused}
       leftIcon={leftIcon}
+      containerStyle={containerStyle}
       rightIcon={
-        <>
-          {value !== "" && disabled === false && isFocused && (
-            <Icon name="clear" onPress={handleClearInput} color="grey" />
-          )}
-          {disabled && showLockIcon && (
-            <Icon name="lockThin" color="black" size={18} />
-          )}
-        </>
+        rightIcon ? (
+          rightIcon
+        ) : (
+          <>
+            {value !== "" && disabled === false && isFocused && (
+              <Icon name="clear" onPress={handleClearInput} color="grey" />
+            )}
+            {disabled && showLockIcon && (
+              <Icon name="lockThin" color="black" size={18} />
+            )}
+          </>
+        )
       }
     >
       <StyledInput
