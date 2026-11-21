@@ -12,6 +12,8 @@ export const Container = styled.ScrollView.attrs({
 export const TopContent = styled.View`
   justify-content: space-between;
   align-items: center;
+  width: 100%;
+  height: 59%;
 `;
 
 export const TopRow = styled.View`
