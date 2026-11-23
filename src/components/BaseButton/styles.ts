@@ -1,6 +1,7 @@
 import { TouchableOpacity } from "react-native";
 import { styled } from "styled-components/native";
-import { ButtonVariant } from ".";
+import type { ButtonVariant } from ".";
+import { getButtonContentColor } from "./utils";
 
 interface ContainerProps {
   variant: ButtonVariant;
@@ -20,19 +21,20 @@ export const Container = styled(TouchableOpacity)<ContainerProps>`
   border-radius: ${({ iconOnly }) => (iconOnly ? "24px" : "999px")};
 
   background-color: ${({ theme, variant, disabled }) => {
-    if (disabled) return theme.colors.greyLight;
+    if (disabled) return theme.colors.buttonDisabledBackground;
 
     switch (variant) {
       case "primary":
-        return theme.colors.black;
+        return theme.colors.buttonPrimaryBackground;
       case "secondary":
-        return theme.colors.primary;
-      case "ghost":
+        return theme.colors.buttonSecondaryBackground;
       case "ghostLight":
+        return theme.colors.buttonGhostLightBackground;
+      case "ghost":
       case "link":
         return "transparent";
       default:
-        return theme.colors.black;
+        return theme.colors.buttonPrimaryBackground;
     }
   }};
 
@@ -42,9 +44,9 @@ export const Container = styled(TouchableOpacity)<ContainerProps>`
   border-color: ${({ theme, variant }) => {
     switch (variant) {
       case "ghost":
-        return theme.colors.black;
+        return theme.colors.buttonGhostBorder;
       case "ghostLight":
-        return theme.colors.greyLight;
+        return theme.colors.buttonGhostLightBorder;
       default:
         return "transparent";
     }
@@ -63,22 +65,8 @@ export const Label = styled.Text<LabelProps>`
     variant === "link" ? theme.fonts.UnageoMedium : theme.fonts.UnageoSemiBold};
   font-size: ${({ theme }) => theme.fonts.sizeSmall}px;
 
-  color: ${({ theme, variant, disabled }) => {
-    if (disabled) return theme.colors.greyMedium;
-
-    switch (variant) {
-      case "primary":
-        return theme.colors.white;
-      case "secondary":
-        return theme.colors.primaryDark;
-      case "ghost":
-      case "ghostLight":
-      case "link":
-        return theme.colors.greyDarkest;
-      default:
-        return theme.colors.white;
-    }
-  }};
+  color: ${({ theme, variant, disabled }) =>
+    theme.colors[getButtonContentColor(variant, !!disabled)]};
 
   ${({ variant }) =>
     variant === "link" &&

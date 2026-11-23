@@ -2,13 +2,13 @@ import { styled } from "styled-components/native";
 
 export const Container = styled.View`
   flex: 1;
-  background-color: ${({ theme }) => theme.colors.white};
+  background-color: ${({ theme }) => theme.colors.surface};
 `;
 
 export const Title = styled.Text`
   font-family: ${({ theme }) => theme.fonts.UnageoRegular};
   font-size: 24px;
-  color: ${({ theme }) => theme.colors.black};
+  color: ${({ theme }) => theme.colors.textPrimary};
 `;
 
 export const TitleBold = styled.Text`
@@ -27,7 +27,7 @@ export const RequiredContainer = styled.View`
 export const RequiredText = styled.Text`
   font-family: ${({ theme }) => theme.fonts.PlusJakartaSansRegular};
   font-size: 12px;
-  color: ${({ theme }) => theme.colors.black};
+  color: ${({ theme }) => theme.colors.textPrimary};
 `;
 
 export const RequiredTextBold = styled.Text`
@@ -50,12 +50,12 @@ export const StrengthSegment = styled.View<{
   height: 5px;
   border-radius: 999px;
   background-color: ${({ theme, $active, $strength }) => {
-    if (!$active) return theme.colors.greyLight;
+    if (!$active) return theme.colors.progressTrack;
 
-    if ($strength === "weak") return theme.colors.error2;
-    if ($strength === "medium") return theme.colors.warning;
+    if ($strength === "weak") return theme.palette.error2;
+    if ($strength === "medium") return theme.palette.warning;
 
-    return theme.colors.success;
+    return theme.colors.strengthStrong;
   }};
 `;
 
@@ -66,9 +66,9 @@ export const StrengthLabel = styled.Text<{
   font-family: ${({ theme }) => theme.fonts.PlusJakartaSansSemiBold};
   font-size: 10px;
   color: ${({ theme, $strength }) => {
-    if ($strength === "weak") return theme.colors.error2;
-    if ($strength === "medium") return theme.colors.warning;
+    if ($strength === "weak") return theme.palette.error2;
+    if ($strength === "medium") return theme.palette.warning;
 
-    return theme.colors.success;
+    return theme.colors.strengthStrong;
   }};
 `;

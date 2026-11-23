@@ -8,7 +8,7 @@ export const Container = styled.View<{ $withProgress: boolean }>`
     $withProgress ? "16px 24px 28px" : "20px"};
   justify-content: center;
   background-color: ${({ $withProgress, theme }) =>
-    $withProgress ? theme.colors.greyLight2 : theme.colors.white};
+    $withProgress ? theme.colors.backgroundSecondary : theme.colors.background};
 `;
 
 export const ProgressTrack = styled.View`
@@ -16,5 +16,5 @@ export const ProgressTrack = styled.View`
   height: 6px;
   overflow: hidden;
   border-radius: 100px;
-  background-color: ${({ theme }) => theme.colors.greyLight};
+  background-color: ${({ theme }) => theme.colors.progressTrack};
 `;

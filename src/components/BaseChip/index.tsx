@@ -14,7 +14,7 @@ const BaseChip = ({ label, onPress, selected }: BaseChipProps) => {
       <Label selected={selected}>{label}</Label>
       <Icon
         name={selected ? "check" : "plus"}
-        color={selected ? "white" : "black"}
+        color={selected ? "chipSelectedText" : "chipText"}
         size={10}
       />
     </Container>

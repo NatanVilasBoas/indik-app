@@ -27,9 +27,13 @@ export const Container = styled.View<ContainerProps>`
   border-width: 2px;
   width: 100%;
   border-color: ${(props) =>
-    props.focused ? props.theme.colors.grey : props.theme.colors.greyLight};
+    props.focused
+      ? props.theme.colors.borderFocused
+      : props.theme.colors.border};
   background-color: ${(props) =>
-    props.disabled ? props.theme.colors.greyLight2 : "transparent"};
+    props.disabled
+      ? props.theme.colors.inputDisabledBackground
+      : props.theme.colors.inputBackground};
 `;
 
 export const Content = styled.View`
@@ -43,12 +47,12 @@ export const Content = styled.View`
 export const LabelText = styled.Text`
   font-family: ${(props) => props.theme.fonts.UnageoRegular};
   font-size: ${(props) => props.theme.fonts.sizeSmall}px;
-  color: ${(props) => props.theme.colors.greyMedium2};
+  color: ${(props) => props.theme.colors.textSecondary};
   margin-bottom: 6px;
 `;
 
 export const RedLabelText = styled(LabelText)`
-  color: ${(props) => props.theme.colors.redLight};
+  color: ${(props) => props.theme.palette.redLight};
 `;
 
 export const SupportText = styled(LabelText)`

@@ -2,13 +2,13 @@ import { styled } from "styled-components/native";
 
 export const Container = styled.View`
   flex: 1;
-  background-color: ${({ theme }) => theme.colors.white};
+  background-color: ${({ theme }) => theme.colors.surface};
 `;
 
 export const Title = styled.Text`
   font-family: ${({ theme }) => theme.fonts.UnageoRegular};
   font-size: 24px;
-  color: ${({ theme }) => theme.colors.black};
+  color: ${({ theme }) => theme.colors.textPrimary};
 `;
 
 export const TitleBold = styled(Title)`
@@ -30,8 +30,10 @@ export const ActionContainer = styled.View`
 export const InfoText = styled.Text`
   font-family: ${({ theme }) => theme.fonts.PlusJakartaSansLight};
   font-size: 14px;
+  color: ${({ theme }) => theme.colors.textMuted};
 `;
 
 export const InfoTextBold = styled(InfoText)`
   font-family: ${({ theme }) => theme.fonts.PlusJakartaSansBold};
+  color: ${({ theme }) => theme.colors.textPrimary};
 `;

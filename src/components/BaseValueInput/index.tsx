@@ -1,5 +1,5 @@
-import theme from "@/shared/theme/theme";
 import { LinearGradient } from "expo-linear-gradient";
+import { useTheme } from "styled-components/native";
 import React, { useCallback } from "react";
 import BaseInput from "../BaseInput";
 import { IconText } from "./styles";
@@ -45,6 +45,8 @@ const BaseValueInput = ({
     [onChangeText],
   );
 
+  const theme = useTheme();
+
   return (
     <BaseInput
       label={label}
@@ -60,8 +62,10 @@ const BaseValueInput = ({
       leftIcon={
         <LinearGradient
           colors={[
-            theme.colors.greyLight,
-            disabled ? theme.colors.greyLight2 : "#FFFFFF",
+            theme.colors.border,
+            disabled
+              ? theme.colors.inputDisabledBackground
+              : theme.colors.surfaceElevated,
           ]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}

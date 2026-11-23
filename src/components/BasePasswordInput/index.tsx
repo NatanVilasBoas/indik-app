@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { TextInputProps, View } from "react-native";
+import { useTheme } from "styled-components/native";
 import BaseInputContainer from "../BaseInputContainer";
 import Icon from "../Icon";
 import { StyledInput } from "./styles";
@@ -20,6 +21,7 @@ const BasePasswordInput = ({
   value,
   ...props
 }: BasePasswordProps) => {
+  const theme = useTheme();
   const [showPassword, setShowPassword] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
 
@@ -36,14 +38,14 @@ const BasePasswordInput = ({
             <Icon
               name="eyeOpen"
               onPress={() => setShowPassword(false)}
-              color="primaryDark"
+              color="inputIcon"
               size={18}
             />
           ) : (
             <Icon
               name="eyeClose"
               onPress={() => setShowPassword(true)}
-              color="primaryDark"
+              color="inputIcon"
               size={18}
             />
           )}
@@ -58,6 +60,7 @@ const BasePasswordInput = ({
         onChangeText={onChangeText}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
+        placeholderTextColor={theme.colors.placeholder}
         {...props}
       />
     </BaseInputContainer>

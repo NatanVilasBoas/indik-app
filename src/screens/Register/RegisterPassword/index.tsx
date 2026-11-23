@@ -126,7 +126,7 @@ const RegisterPassword = ({ handleContinue }: RegisterScreensBaseProps) => {
         ) : (
           <Icon
             name="arrowRight"
-            color={buttonDisabled ? "white" : "primaryDark"}
+            color={buttonDisabled ? "onDisabled" : "onPrimary"}
           />
         )}
       </CTAButton>

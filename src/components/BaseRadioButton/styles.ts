@@ -18,10 +18,10 @@ export const RadioCircle = styled.View<{
   border-width: 1px;
   border-color: ${({ disabled, selected, theme }) =>
     disabled
-      ? theme.colors.greyLight
+      ? theme.colors.radioDisabled
       : selected
-        ? theme.colors.black
-        : theme.colors.greyLight3};
+        ? theme.colors.radioSelectedBackground
+        : theme.colors.radioBorder};
   align-items: center;
   justify-content: center;
 `;
@@ -31,7 +31,9 @@ export const SelectedCircle = styled.View<{ disabled?: boolean }>`
   height: 16px;
   border-radius: 10px;
   background-color: ${({ disabled, theme }) =>
-    disabled ? theme.colors.greyLight : theme.colors.black};
+    disabled
+      ? theme.colors.radioDisabled
+      : theme.colors.radioSelectedBackground};
   justify-content: center;
   align-items: center;
 `;
@@ -41,5 +43,5 @@ export const Label = styled.Text<{ disabled?: boolean; selected: boolean }>`
     selected ? theme.fonts.UnageoSemiBold : theme.fonts.UnageoRegular};
   font-size: 16px;
   color: ${({ disabled, theme }) =>
-    disabled ? theme.colors.greyLight : theme.colors.black};
+    disabled ? theme.colors.textDisabled : theme.colors.textPrimary};
 `;

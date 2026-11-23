@@ -18,7 +18,7 @@ const AuthenticatedLayout = () => {
           tabBarIcon: ({ focused }) => (
             <Icon
               name={focused ? "homeFill" : "home"}
-              color={focused ? "black" : "greyMedium3"}
+              color={focused ? "tabBarActive" : "tabBarInactive"}
               size={20}
             />
           ),
@@ -31,7 +31,7 @@ const AuthenticatedLayout = () => {
           tabBarIcon: ({ focused }) => (
             <Icon
               name={focused ? "mapFill" : "map"}
-              color={focused ? "black" : "greyMedium3"}
+              color={focused ? "tabBarActive" : "tabBarInactive"}
               size={20}
             />
           ),
@@ -44,7 +44,7 @@ const AuthenticatedLayout = () => {
           tabBarIcon: ({ focused }) => (
             <Icon
               name={focused ? "profileFill" : "profile"}
-              color={focused ? "black" : "greyMedium3"}
+              color={focused ? "tabBarActive" : "tabBarInactive"}
               size={20}
             />
           ),

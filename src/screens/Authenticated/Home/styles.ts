@@ -1,4 +1,4 @@
-import theme from "@/shared/theme/theme";
+import { palette } from "@/shared/theme/tokens";
 import { LinearGradient } from "expo-linear-gradient";
 import { styled } from "styled-components/native";
 
@@ -26,7 +26,7 @@ export const TopRow = styled.View`
 `;
 
 export const TopIconRow = styled(LinearGradient).attrs({
-  colors: [theme.colors.primaryBlue, "#4E6AD7"],
+  colors: [palette.primaryBlue, "#4E6AD7"],
   locations: [0.3, 1],
   start: { x: 0, y: 0 },
   end: { x: 1, y: 0 },
@@ -42,20 +42,20 @@ export const TopIconRow = styled(LinearGradient).attrs({
 export const Title = styled.Text`
   font-size: ${({ theme }) => theme.fonts.sizeExtraLarge + 2}px;
   font-family: ${({ theme }) => theme.fonts.UnageoSemiBold};
-  color: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.palette.white};
 `;
 
 export const Subtitle = styled.Text`
   font-size: ${({ theme }) => theme.fonts.sizeSmall}px;
   font-family: ${({ theme }) => theme.fonts.UnageoRegular};
-  color: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.palette.white};
   margin-top: 4px;
 `;
 
 export const BottomBackground = styled.View`
   position: absolute;
   bottom: 0;
-  background-color: ${({ theme }) => theme.colors.white};
+  background-color: ${({ theme }) => theme.colors.background};
   height: 35%;
   width: 100%;
 `;

@@ -1,5 +1,5 @@
 import Icon from "@/components/Icon";
-import theme from "@/shared/theme/theme";
+import { fonts, palette } from "@/shared/theme/tokens";
 import { View } from "react-native";
 import {
   BaseToast,
@@ -25,21 +25,21 @@ const toastConfig = {
         </View>
       )}
       style={{
-        borderLeftColor: theme.colors.success,
-        backgroundColor: theme.colors.success,
+        borderLeftColor: palette.success,
+        backgroundColor: palette.success,
         borderRadius: 12,
         marginTop: MARGIN_TOP,
       }}
       contentContainerStyle={{ padding: 16, gap: 8 }}
       text1Style={{
-        fontFamily: theme.fonts.UnageoMedium,
-        fontSize: theme.fonts.sizeMedium,
-        color: theme.colors.white,
+        fontFamily: fonts.UnageoMedium,
+        fontSize: fonts.sizeMedium,
+        color: palette.white,
       }}
       text2Style={{
-        fontFamily: theme.fonts.UnageoRegular,
-        fontSize: theme.fonts.sizeSmall,
-        color: theme.colors.white,
+        fontFamily: fonts.UnageoRegular,
+        fontSize: fonts.sizeSmall,
+        color: palette.white,
       }}
     />
   ),
@@ -58,21 +58,21 @@ const toastConfig = {
         </View>
       )}
       style={{
-        borderLeftColor: theme.colors.error,
-        backgroundColor: theme.colors.error,
+        borderLeftColor: palette.error,
+        backgroundColor: palette.error,
         borderRadius: 12,
         marginTop: MARGIN_TOP,
       }}
       contentContainerStyle={{ padding: 16, gap: 8 }}
       text1Style={{
-        fontFamily: theme.fonts.UnageoMedium,
-        fontSize: theme.fonts.sizeMedium,
-        color: theme.colors.white,
+        fontFamily: fonts.UnageoMedium,
+        fontSize: fonts.sizeMedium,
+        color: palette.white,
       }}
       text2Style={{
-        fontFamily: theme.fonts.UnageoRegular,
-        fontSize: theme.fonts.sizeSmall,
-        color: theme.colors.white,
+        fontFamily: fonts.UnageoRegular,
+        fontSize: fonts.sizeSmall,
+        color: palette.white,
       }}
     />
   ),

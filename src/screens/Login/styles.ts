@@ -3,7 +3,7 @@ import { styled } from "styled-components/native";
 export const Container = styled.View`
   flex: 1;
   align-items: center;
-  background-color: ${({ theme }) => theme.colors.white};
+  background-color: ${({ theme }) => theme.colors.background};
   padding: 32px 24px;
 `;
 
@@ -35,11 +35,11 @@ export const RegisterContainer = styled.View`
 export const RegisterText = styled.Text`
   font-family: ${({ theme }) => theme.fonts.UnageoMedium};
   font-size: ${({ theme }) => theme.fonts.sizeSmall}px;
-  color: ${({ theme }) => theme.colors.greyMedium2};
+  color: ${({ theme }) => theme.colors.textSecondary};
   text-align: center;
 `;
 
 export const RegisterTextLink = styled(RegisterText)`
   font-family: ${({ theme }) => theme.fonts.UnageoBold};
-  color: ${({ theme }) => theme.colors.black};
+  color: ${({ theme }) => theme.colors.textLink};
 `;

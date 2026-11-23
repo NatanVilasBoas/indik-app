@@ -1,5 +1,4 @@
 import Icon from "@/components/Icon";
-import theme from "@/shared/theme/theme";
 import { useRouter } from "expo-router";
 import React, { useEffect } from "react";
 import Animated, {
@@ -8,6 +7,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTheme } from "styled-components/native";
 import { Container, ProgressTrack } from "./styles";
 
 interface HeaderProps {
@@ -17,6 +17,7 @@ interface HeaderProps {
 
 const Header = ({ currentStep, totalSteps }: HeaderProps) => {
   const router = useRouter();
+  const theme = useTheme();
   const insets = useSafeAreaInsets();
   const showProgress = currentStep !== undefined && totalSteps !== undefined;
   const progress = showProgress ? currentStep / totalSteps : 0;
@@ -36,7 +37,7 @@ const Header = ({ currentStep, totalSteps }: HeaderProps) => {
   return (
     <Container $withProgress={showProgress} style={{ paddingTop: insets.top }}>
       {router.canGoBack() ? (
-        <Icon name="arrowLeft" color="black" onPress={() => router.back()} />
+        <Icon name="arrowLeft" color="icon" onPress={() => router.back()} />
       ) : null}
       {showProgress ? (
         <ProgressTrack>
@@ -45,7 +46,7 @@ const Header = ({ currentStep, totalSteps }: HeaderProps) => {
               {
                 height: "100%",
                 borderRadius: 100,
-                backgroundColor: theme.colors.primary,
+                backgroundColor: theme.colors.progressFill,
               },
               animatedProgressStyle,
             ]}

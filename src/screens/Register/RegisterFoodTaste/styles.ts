@@ -2,13 +2,13 @@ import { styled } from "styled-components/native";
 
 export const Container = styled.View`
   flex: 1;
-  background-color: ${({ theme }) => theme.colors.white};
+  background-color: ${({ theme }) => theme.colors.surface};
 `;
 
 export const Title = styled.Text`
   font-family: ${({ theme }) => theme.fonts.UnageoRegular};
   font-size: 24px;
-  color: ${({ theme }) => theme.colors.black};
+  color: ${({ theme }) => theme.colors.textPrimary};
   margin-bottom: 16px;
 `;
 
@@ -30,5 +30,5 @@ export const OptionsContainer = styled.ScrollView.attrs({
   margin-top: 16px;
   padding-top: 16px;
   border-top-width: 1.6px;
-  border-top-color: ${({ theme }) => theme.colors.greyLight};
+  border-top-color: ${({ theme }) => theme.colors.border};
 `;

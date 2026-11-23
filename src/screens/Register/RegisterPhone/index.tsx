@@ -42,7 +42,7 @@ const RegisterPhone = ({ handleContinue }: RegisterScreensBaseProps) => {
       <CTAButton disabled={buttonDisabled} onPress={handleContinuePress}>
         <Icon
           name="arrowRight"
-          color={buttonDisabled ? "white" : "primaryDark"}
+          color={buttonDisabled ? "onDisabled" : "onPrimary"}
         />
       </CTAButton>
     </Container>
