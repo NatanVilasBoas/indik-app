@@ -1,0 +1,24 @@
+{
+  "options": [
+    {"id": 1, "name": "Futebol", "value": "soccer"},
+    {"id": 2, "name": "Pescaria", "value": "fishing"},
+    {"id": 3, "name": "Vôlei", "value": "volleyball"},
+    {"id": 4, "name": "Tênis", "value": "tennis"},
+    {"id": 5, "name": "Corrida", "value": "running"},
+    {"id": 6, "name": "Ciclismo", "value": "cycling"},
+    {"id": 7, "name": "Natação", "value": "swimming"},
+    {"id": 8, "name": "Leitura", "value": "reading"},
+    {"id": 9, "name": "Cinema", "value": "cinema"},
+    {"id": 10, "name": "Música", "value": "music"},
+    {"id": 11, "name": "Jogos de tabuleiro", "value": "board-games"},
+    {"id": 12, "name": "Videogames", "value": "video-games"},
+    {"id": 13, "name": "Culinária", "value": "cooking"},
+    {"id": 14, "name": "Fotografia", "value": "photography"},
+    {"id": 15, "name": "Artesanato", "value": "crafts"},
+    {"id": 16, "name": "Dança", "value": "dance"},
+    {"id": 17, "name": "Teatro", "value": "theater"},
+    {"id": 18, "name": "Esportes radicais", "value": "extreme-sports"},
+    {"id": 19, "name": "Jardinagem", "value": "gardening"},
+    {"id": 20, "name": "Yoga", "value": "yoga"}
+  ]
+}

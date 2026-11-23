@@ -1,0 +1,28 @@
+import { styled } from "styled-components/native";
+
+export const Container = styled.View`
+  flex: 1;
+  background-color: ${({ theme }) => theme.colors.white};
+`;
+
+export const Title = styled.Text`
+  font-family: ${({ theme }) => theme.fonts.UnageoRegular};
+  font-size: 24px;
+  color: ${({ theme }) => theme.colors.black};
+`;
+
+export const TitleBold = styled.Text`
+  font-family: ${({ theme }) => theme.fonts.UnageoBold};
+  margin-bottom: 12px;
+`;
+
+export const DaysContainer = styled.ScrollView.attrs({
+  contentContainerStyle: {
+    paddingVertical: 24,
+    gap: 48,
+  },
+})`
+  flex: 1;
+  margin-top: 20px;
+  gap: 48px;
+`;

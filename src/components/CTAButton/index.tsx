@@ -1,50 +1,34 @@
-import React, { useEffect, useState } from "react";
-import { Keyboard, Platform, Text, TouchableOpacityProps } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import React from "react";
+import { Text, TouchableOpacityProps } from "react-native";
 import { Container, Content } from "./styles";
 
 interface CTAButtonProps extends TouchableOpacityProps {
   children?: React.ReactNode | string;
+  isAbsolute?: boolean;
 }
 
-const CTAButton = ({ children, ...props }: CTAButtonProps) => {
-  const insets = useSafeAreaInsets();
-  const [keyboardHeight, setKeyboardHeight] = useState(0);
-
-  useEffect(() => {
-    const showEvent =
-      Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow";
-    const hideEvent =
-      Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide";
-
-    const showSubscription = Keyboard.addListener(showEvent, (event) => {
-      setKeyboardHeight(event.endCoordinates.height);
-    });
-
-    const hideSubscription = Keyboard.addListener(hideEvent, () => {
-      setKeyboardHeight(0);
-    });
-
-    return () => {
-      showSubscription.remove();
-      hideSubscription.remove();
-    };
-  }, []);
-
-  const bottomOffset =
-    keyboardHeight > 0 ? keyboardHeight + 8 : Math.max(insets.bottom, 16);
-
-  return (
-    <Container $bottomOffset={bottomOffset}>
-      <Content {...props}>
-        {typeof children === "string" ? (
-          <Text style={{ color: "white" }}>{children}</Text>
-        ) : (
-          children
-        )}
-      </Content>
-    </Container>
+const CTAButton = ({
+  children,
+  isAbsolute = true,
+  ...props
+}: CTAButtonProps) => {
+  const renderContent = () => (
+    <Content {...props}>
+      {typeof children === "string" ? (
+        <Text style={{ color: props.disabled ? "white" : "black" }}>
+          {children}
+        </Text>
+      ) : (
+        children
+      )}
+    </Content>
   );
+
+  if (isAbsolute) {
+    return <Container>{renderContent()}</Container>;
+  }
+
+  return renderContent();
 };
 
 export default CTAButton;

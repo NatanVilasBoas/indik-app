@@ -36,14 +36,14 @@ const BasePasswordInput = ({
             <Icon
               name="eyeOpen"
               onPress={() => setShowPassword(false)}
-              color="black"
+              color="primaryDark"
               size={18}
             />
           ) : (
             <Icon
               name="eyeClose"
               onPress={() => setShowPassword(true)}
-              color="black"
+              color="primaryDark"
               size={18}
             />
           )}

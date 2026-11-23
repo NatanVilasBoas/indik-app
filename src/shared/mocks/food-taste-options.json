@@ -1,0 +1,14 @@
+{
+  "options": [
+    {"id": 1, "name": "Pizza", "value": "pizza"},
+    {"id": 2, "name": "Sushi", "value": "sushi"},
+    {"id": 3, "name": "Hamburger", "value": "hamburger"},
+    {"id": 4, "name": "Massas", "value": "pasta"},
+    {"id": 5, "name": "Saladas", "value": "salad"},
+    {"id": 6, "name": "Steak", "value": "steak"},
+    {"id": 7, "name": "Frutos do Mar", "value": "seafood"},
+    {"id": 8, "name": "Sobremesas", "value": "dessert"},
+    {"id": 9, "name": "Vegetarianos", "value": "vegetarian"},
+    {"id": 10, "name": "Veganos", "value": "vegan"}
+  ]
+}

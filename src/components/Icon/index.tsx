@@ -1,15 +1,33 @@
 import theme from "@/shared/theme/theme";
 import { Pressable, StyleProp, View, ViewStyle } from "react-native";
+import { AppleIcon } from "../../../assets/icons/AppleIcon";
 import { ArrowLeftIcon } from "../../../assets/icons/ArrowLeftIcon";
 import { ArrowRightIcon } from "../../../assets/icons/ArrowRightIcon";
+import BellIcon from "../../../assets/icons/BellIcon";
+import BreadIcon from "../../../assets/icons/BreadIcon";
 import { CheckIcon } from "../../../assets/icons/CheckIcon";
+import CheckRoundedIcon from "../../../assets/icons/CheckRoundedIcon";
 import { ClearIcon } from "../../../assets/icons/ClearIcon";
 import { ErrorIcon } from "../../../assets/icons/ErrorIcon";
 import EyeCloseIcon from "../../../assets/icons/EyeCloseIcon";
 import EyeOpenIcon from "../../../assets/icons/EyeOpenIcon";
+import FilterIcon from "../../../assets/icons/FilterIcon";
+import { GoogleIcon } from "../../../assets/icons/GoogleIcon";
+import HeartIcon from "../../../assets/icons/HeartIcon";
+import HomeIcon from "../../../assets/icons/HomeIcon";
+import HomeIconFill from "../../../assets/icons/HomeIconFill";
 import LinkIcon from "../../../assets/icons/LinkIcon";
 import LockThinIcon from "../../../assets/icons/LockThinIcon";
+import { LogoTextIcon } from "../../../assets/icons/LogoTextIcon";
+import { MapFillIcon } from "../../../assets/icons/MapFillIcon";
+import { MapIcon } from "../../../assets/icons/MapIcon";
+import PinIcon from "../../../assets/icons/PinIcon";
+import PlusIcon from "../../../assets/icons/PlusIcon";
+import { ProfileFillIcon } from "../../../assets/icons/ProfileFillIcon";
+import { ProfileIcon } from "../../../assets/icons/ProfileIcon";
+import RestaurantIcon from "../../../assets/icons/RestaurantIcon";
 import SearchIcon from "../../../assets/icons/SearchIcon";
+import SearchIndikaIcon from "../../../assets/icons/SearchIndikaIcon";
 
 const iconRegistry = {
   clear: ClearIcon,
@@ -19,9 +37,27 @@ const iconRegistry = {
   eyeOpen: EyeOpenIcon,
   eyeClose: EyeCloseIcon,
   search: SearchIcon,
+  searchIndika: SearchIndikaIcon,
   link: LinkIcon,
   check: CheckIcon,
+  checkRounded: CheckRoundedIcon,
   error: ErrorIcon,
+  google: GoogleIcon,
+  apple: AppleIcon,
+  plus: PlusIcon,
+  home: HomeIcon,
+  homeFill: HomeIconFill,
+  map: MapIcon,
+  mapFill: MapFillIcon,
+  profile: ProfileIcon,
+  profileFill: ProfileFillIcon,
+  logoText: LogoTextIcon,
+  bell: BellIcon,
+  filter: FilterIcon,
+  bread: BreadIcon,
+  heart: HeartIcon,
+  pin: PinIcon,
+  restaurant: RestaurantIcon,
 };
 
 export interface IconProps {

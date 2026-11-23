@@ -1,31 +1,93 @@
 import BaseButton from "@/components/BaseButton";
 import BaseInput from "@/components/BaseInput";
 import BasePasswordInput from "@/components/BasePasswordInput";
-import BaseRadioButton from "@/components/BaseRadioButton";
-import { useRouter } from "expo-router";
-import React, { useState } from "react";
-import { Image, Text, View } from "react-native";
+import { useSignInMutation } from "@/services/endpoints/auth";
+import { useLazyGetProfileQuery } from "@/services/endpoints/user";
+import { getApiErrorMessage } from "@/services/utils/getApiErrorMessage";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { AuthActions } from "@/store/slices/auth";
+import { RegisterActions } from "@/store/slices/register";
+import { useFocusEffect, useRouter } from "expo-router";
+import React, { useCallback, useState } from "react";
+import { Image, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
+import Loading from "../Loading";
+import { useRestoreSession } from "./hooks/useRestoreSession";
 import {
   ButtonContainer,
   Container,
   FormContainer,
   ImageContainer,
-  SocialLoginButton,
-  SocialLoginText,
+  RegisterContainer,
+  RegisterText,
+  RegisterTextLink,
 } from "./styles";
 
 const Login = () => {
-  const [rememberLogin, setRememberLogin] = useState(false);
-  const [email, setEmail] = useState("");
+  const { registerData } = useAppSelector((state) => state.register);
+  const dispatch = useAppDispatch();
   const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-  const handleLogin = () => {
-    Toast.show({
-      type: "success",
-      text1: "Login realizado com sucesso!",
-    });
+  const { isRestoring } = useRestoreSession();
+  const [signIn, { isLoading: isSigningIn }] = useSignInMutation();
+  const [getProfile, { isFetching: isFetchingProfile }] =
+    useLazyGetProfileQuery();
+
+  const isLoading = isRestoring || isSigningIn || isFetchingProfile;
+  const loginDisabled = !email.trim() || !password;
+
+  useFocusEffect(
+    useCallback(() => {
+      //check if user cancel register flow, to clear register data
+      if (registerData.email !== "") {
+        dispatch(RegisterActions.clearRegisterData());
+      }
+    }, [registerData, dispatch]),
+  );
+
+  const handleLogin = async () => {
+    try {
+      await signIn({
+        email: email.trim().toLowerCase(),
+        password,
+      }).unwrap();
+    } catch (error) {
+      Toast.show({
+        type: "error",
+        text1: "Não foi possível entrar",
+        text2: getApiErrorMessage(error, "Verifique seu e-mail e senha."),
+      });
+      return;
+    }
+
+    try {
+      await getProfile().unwrap();
+
+      Toast.show({
+        type: "success",
+        text1: "Login realizado com sucesso!",
+      });
+      setPassword("");
+      router.replace("/authenticated");
+    } catch (error) {
+      dispatch(AuthActions.logout());
+      Toast.show({
+        type: "error",
+        text1: "Não foi possível carregar seu perfil",
+        text2: getApiErrorMessage(error),
+      });
+    }
   };
+
+  const handleRegister = () => {
+    router.push("/register");
+  };
+
+  if (isLoading) {
+    return <Loading />;
+  }
 
   return (
     <Container>
@@ -36,29 +98,44 @@ const Login = () => {
         <BaseInput
           placeholder="E-mail"
           value={email}
-          onChangeText={(text) => setEmail(text)}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoComplete="email"
+          textContentType="emailAddress"
         />
-        <View style={{ gap: 8 }}>
-          <BasePasswordInput placeholder="Digite sua senha" />
-          <BaseRadioButton
-            label="Lembrar login"
-            value={rememberLogin}
-            onValueChange={(value) => setRememberLogin(value)}
-          />
-        </View>
+        <BasePasswordInput
+          placeholder="Digite sua senha"
+          value={password}
+          onChangeText={setPassword}
+          autoComplete="current-password"
+          textContentType="password"
+          onSubmitEditing={loginDisabled ? undefined : handleLogin}
+        />
+        <BaseButton variant="link" title="Esqueci minha senha" />
       </FormContainer>
       <ButtonContainer>
-        <BaseButton variant="primary" title="Entrar" onPress={handleLogin} />
         <BaseButton
-          variant="ghost"
-          title="Realizar cadastro"
-          onPress={() => router.push("/registerEmail")}
+          variant="secondary"
+          title="Entrar"
+          onPress={handleLogin}
+          disabled={loginDisabled}
         />
-        <SocialLoginText>Ou</SocialLoginText>
-        <SocialLoginButton>
-          <Image source={require("../../../assets/icons/google-icon.png")} />
-          <Text style={{ textAlign: "center" }}>Entrar com Google</Text>
-        </SocialLoginButton>
+        <BaseButton
+          variant="ghostLight"
+          leftIcon={"google"}
+          title="Entrar com Google"
+        />
+        <BaseButton
+          variant="ghostLight"
+          leftIcon={"apple"}
+          title="Entrar com Apple"
+        />
+        <RegisterContainer>
+          <RegisterText>Ainda não é cadastrado?</RegisterText>
+          <TouchableOpacity onPress={handleRegister} activeOpacity={0.7}>
+            <RegisterTextLink>Cadastre-se</RegisterTextLink>
+          </TouchableOpacity>
+        </RegisterContainer>
       </ButtonContainer>
     </Container>
   );
