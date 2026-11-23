@@ -9,7 +9,7 @@ export const CardContainer = styled(SquircleView).attrs({
   margin: 0 16px;
   overflow: hidden;
   border-radius: 24px;
-  background-color: ${({ theme }) => theme.colors.blackLight};
+  background-color: ${({ theme }) => theme.palette.blackLight};
 `;
 
 export const CardGradient = styled(LinearGradient).attrs({
@@ -41,12 +41,12 @@ export const CategoryBadge = styled.View`
   gap: 10px;
   border: 2px solid #393939;
   border-radius: 100px;
-  background-color: ${({ theme }) => theme.colors.blackLight};
+  background-color: ${({ theme }) => theme.palette.blackLight};
 `;
 
 export const CategoryLabel = styled.Text`
   flex-shrink: 1;
-  color: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.palette.white};
   font-family: ${({ theme }) => theme.fonts.DMSansMedium};
   font-size: ${({ theme }) => theme.fonts.sizeSmall}px;
 `;
@@ -79,14 +79,14 @@ export const InfoRow = styled.View`
 
 export const StoreName = styled.Text`
   flex: 1;
-  color: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.palette.white};
   font-family: ${({ theme }) => theme.fonts.UnageoBold};
   font-size: ${({ theme }) => theme.fonts.sizeExtraLarge + 4}px;
 `;
 
 export const Price = styled.Text`
   flex-shrink: 0;
-  color: ${({ theme }) => theme.colors.activeColor};
+  color: ${({ theme }) => theme.palette.activeColor};
   font-family: ${({ theme }) => theme.fonts.UnageoBold};
   font-size: ${({ theme }) => theme.fonts.sizeLarge + 2}px;
 `;
@@ -100,7 +100,7 @@ export const LocationRow = styled.View`
 
 export const Address = styled.Text`
   flex: 1;
-  color: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.palette.white};
   font-family: ${({ theme }) => theme.fonts.UnageoRegular};
   font-size: ${({ theme }) => theme.fonts.sizeMedium + 2}px;
 `;

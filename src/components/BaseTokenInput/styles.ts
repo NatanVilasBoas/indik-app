@@ -16,11 +16,13 @@ export const Container = styled.View`
 export const Input = styled(TextInput)<InputProps>`
   border-width: 2px;
   border-color: ${({ isFocused, theme }) =>
-    isFocused ? theme.colors.grey : theme.colors.greyLight};
+    isFocused ? theme.colors.borderFocused : theme.colors.border};
   border-radius: 12px;
   font-size: ${({ theme }) => theme.fonts.sizeMedium}px;
   font-family: ${({ theme }) => theme.fonts.PlusJakartaSansRegular};
   background-color: ${({ disabled, theme }) =>
-    disabled ? theme.colors.greyLight2 : theme.colors.white};
-  color: ${({ theme }) => theme.colors.black};
+    disabled
+      ? theme.colors.inputDisabledBackground
+      : theme.colors.surfaceElevated};
+  color: ${({ theme }) => theme.colors.textPrimary};
 `;

@@ -74,7 +74,7 @@ const RegisterFoodTaste = ({ handleContinue }: RegisterScreensBaseProps) => {
       <CTAButton onPress={handleContinuePress} disabled={buttonDisabled}>
         <Icon
           name="arrowRight"
-          color={buttonDisabled ? "white" : "primaryDark"}
+          color={buttonDisabled ? "onDisabled" : "onPrimary"}
         />
       </CTAButton>
     </Container>

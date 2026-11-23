@@ -11,6 +11,7 @@ import { useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useState } from "react";
 import { Image, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
+import { useTheme } from "styled-components/native";
 import Loading from "../Loading";
 import { useRestoreSession } from "./hooks/useRestoreSession";
 import {
@@ -27,6 +28,7 @@ const Login = () => {
   const { registerData } = useAppSelector((state) => state.register);
   const dispatch = useAppDispatch();
   const router = useRouter();
+  const theme = useTheme();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -92,7 +94,10 @@ const Login = () => {
   return (
     <Container>
       <ImageContainer>
-        <Image source={require("../../../assets/images/logo.png")} />
+        <Image
+          source={require("../../../assets/images/logo.png")}
+          tintColor={theme.colors.logoTint}
+        />
       </ImageContainer>
       <FormContainer>
         <BaseInput

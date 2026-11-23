@@ -1,8 +1,8 @@
-import { IconProps } from "@/components/Icon";
+import { IconBase } from "@/components/Icon";
 import React from "react";
 import Svg, { Path } from "react-native-svg";
 
-const HeartIcon = ({ size = 18, color = "white" }: IconProps) => {
+const HeartIcon = ({ size = 18, color = "white" }: IconBase) => {
   return (
     <Svg width={size} height={size} viewBox="0 0 12 10" fill="none">
       <Path

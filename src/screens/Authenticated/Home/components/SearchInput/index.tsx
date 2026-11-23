@@ -2,6 +2,7 @@ import BaseInput from "@/components/BaseInput";
 import Icon from "@/components/Icon";
 import React from "react";
 import { TextInputProps, View } from "react-native";
+import { useTheme } from "styled-components/native";
 
 interface BaseSearchInputProps extends TextInputProps {
   label?: string;
@@ -25,6 +26,7 @@ const SearchInput = ({
   onPressFilter,
   ...props
 }: BaseSearchInputProps) => {
+  const theme = useTheme();
   return (
     <BaseInput
       label={label}
@@ -37,19 +39,19 @@ const SearchInput = ({
       onChangeText={onChangeText}
       containerStyle={{
         width: "100%",
-        backgroundColor: "white",
+        backgroundColor: theme.colors.surfaceElevated,
         height: 56,
         borderRadius: 8,
       }}
       {...props}
       leftIcon={
         <View style={{ paddingLeft: 16 }}>
-          <Icon name="searchIndika" color="black" size={18} />
+          <Icon name="searchIndika" color="icon" size={18} />
         </View>
       }
       rightIcon={
         <View style={{ paddingRight: 16 }}>
-          <Icon name="filter" color="black" size={18} onPress={onPressFilter} />
+          <Icon name="filter" color="icon" size={18} onPress={onPressFilter} />
         </View>
       }
     />

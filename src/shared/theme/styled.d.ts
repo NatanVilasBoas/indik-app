@@ -1,7 +1,5 @@
 import "styled-components/native";
-import theme from "./theme";
-
-type AppTheme = typeof theme;
+import type { AppTheme } from "./themes";
 
 declare module "styled-components/native" {
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type

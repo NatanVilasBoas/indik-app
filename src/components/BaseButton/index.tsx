@@ -1,7 +1,9 @@
 import React from "react";
 import { ActivityIndicator, TouchableOpacityProps } from "react-native";
+import { useTheme } from "styled-components/native";
 import Icon, { IconName } from "../Icon";
 import { Container, Label } from "./styles";
+import { getButtonContentColor } from "./utils";
 
 export type ButtonVariant =
   | "primary"
@@ -30,9 +32,9 @@ export default function BaseButton({
   iconOnly = false,
   ...props
 }: BaseButtonProps) {
+  const theme = useTheme();
   const isDisabled = disabled || loading;
-  const isWhiteColor =
-    (variant === "primary" || variant === "secondary") && !isDisabled;
+  const iconColor = getButtonContentColor(variant, isDisabled);
 
   return (
     <Container
@@ -43,13 +45,13 @@ export default function BaseButton({
       {...props}
     >
       {loading ? (
-        <ActivityIndicator />
+        <ActivityIndicator color={theme.colors[iconColor]} />
       ) : (
         <>
           {leftIcon && !iconOnly && (
             <Icon
               name={leftIcon}
-              color={isWhiteColor ? "white" : "black"}
+              color={iconColor}
               size={18}
             />
           )}
@@ -63,7 +65,7 @@ export default function BaseButton({
           {rightIcon && !iconOnly && (
             <Icon
               name={rightIcon}
-              color={isWhiteColor ? "white" : "black"}
+              color={iconColor}
               size={18}
             />
           )}
@@ -71,7 +73,7 @@ export default function BaseButton({
           {iconOnly && leftIcon && (
             <Icon
               name={leftIcon}
-              color={isWhiteColor ? "white" : "black"}
+              color={iconColor}
               size={18}
             />
           )}

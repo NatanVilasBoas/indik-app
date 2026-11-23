@@ -49,7 +49,7 @@ const VerifyEmail = ({ handleContinue }: RegisterScreensBaseProps) => {
         >
           <Icon
             name="arrowRight"
-            color={buttonDisabled ? "white" : "primaryDark"}
+            color={buttonDisabled ? "onDisabled" : "onPrimary"}
           />
         </CTAButton>
       </ActionContainer>

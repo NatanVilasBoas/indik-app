@@ -1,5 +1,6 @@
 import React from "react";
 import { Text, TouchableOpacityProps } from "react-native";
+import { useTheme } from "styled-components/native";
 import { Container, Content } from "./styles";
 
 interface CTAButtonProps extends TouchableOpacityProps {
@@ -12,10 +13,18 @@ const CTAButton = ({
   isAbsolute = true,
   ...props
 }: CTAButtonProps) => {
+  const theme = useTheme();
+
   const renderContent = () => (
     <Content {...props}>
       {typeof children === "string" ? (
-        <Text style={{ color: props.disabled ? "white" : "black" }}>
+        <Text
+          style={{
+            color: props.disabled
+              ? theme.colors.onDisabled
+              : theme.colors.onPrimary,
+          }}
+        >
           {children}
         </Text>
       ) : (

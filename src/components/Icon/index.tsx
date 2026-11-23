@@ -1,5 +1,7 @@
-import theme from "@/shared/theme/theme";
+import { ThemeColor } from "@/shared/theme/themes";
+import { PaletteColor } from "@/shared/theme/tokens";
 import { Pressable, StyleProp, View, ViewStyle } from "react-native";
+import { DefaultTheme, useTheme } from "styled-components/native";
 import { AppleIcon } from "../../../assets/icons/AppleIcon";
 import { ArrowLeftIcon } from "../../../assets/icons/ArrowLeftIcon";
 import { ArrowRightIcon } from "../../../assets/icons/ArrowRightIcon";
@@ -62,7 +64,8 @@ const iconRegistry = {
 
 export interface IconProps {
   name: IconName;
-  color?: keyof typeof theme.colors;
+  /** Cor semântica do tema (muda com light/dark) ou cor fixa da paleta. */
+  color?: ThemeColor | PaletteColor;
   size?: number;
   style?: StyleProp<ViewStyle>;
   onPress?: () => void;
@@ -78,6 +81,20 @@ export interface IconBase {
 }
 
 type IconType = typeof iconRegistry;
+
+const isThemeColor = (
+  theme: DefaultTheme,
+  color: string,
+): color is ThemeColor => color in theme.colors;
+
+const resolveIconColor = (
+  theme: DefaultTheme,
+  color?: ThemeColor | PaletteColor,
+) => {
+  if (!color) return theme.colors.icon;
+  if (isThemeColor(theme, color)) return theme.colors[color] ?? theme.colors.icon;
+  return theme.palette[color];
+};
 export type IconName = keyof IconType;
 
 export default function Icon({
@@ -89,8 +106,8 @@ export default function Icon({
   testID,
   strokeWidth = 0.5,
 }: IconProps) {
-  const iconColor =
-    theme.colors[color as keyof typeof theme.colors] || theme.colors.black;
+  const theme = useTheme();
+  const iconColor = resolveIconColor(theme, color);
   const SVGIcon = iconRegistry[name];
 
   if (onPress) {

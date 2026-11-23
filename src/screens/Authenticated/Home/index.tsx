@@ -1,10 +1,13 @@
 import Icon from "@/components/Icon";
 import TextLogo from "@/components/TextLogo";
+import { useThemeMode } from "@/providers/ThemeProvider";
 import { Store } from "@/shared/interfaces/store";
-import theme from "@/shared/theme/theme";
+import { ThemePreference } from "@/shared/theme/themePreferenceStorage";
+import { palette } from "@/shared/theme/tokens";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Toast from "react-native-toast-message";
 import Carousel from "./components/Carousel";
 import SearchInput from "./components/SearchInput";
 import {
@@ -54,18 +57,40 @@ const mockStoreData: Store[] = [
   },
 ];
 
+// Ciclo temporário de teste: Sistema -> Claro -> Escuro -> Sistema.
+const nextPreference: Record<ThemePreference, ThemePreference> = {
+  system: "light",
+  light: "dark",
+  dark: "system",
+};
+
+const preferenceLabel: Record<ThemePreference, string> = {
+  system: "Seguir o sistema",
+  light: "Claro",
+  dark: "Escuro",
+};
+
 const Home = () => {
+  const { preference, setPreference } = useThemeMode();
+
+  // TODO: mover a troca de tema para a tela de Perfil/Configurações.
+  const handleToggleTheme = () => {
+    const next = nextPreference[preference];
+    setPreference(next);
+    Toast.show({ type: "success", text1: `Tema: ${preferenceLabel[next]}` });
+  };
+
   return (
     <SafeAreaView
       edges={["top", "left", "right"]}
-      style={{ flex: 1, backgroundColor: theme.colors.primaryBlue }}
+      style={{ flex: 1, backgroundColor: palette.primaryBlue }}
     >
       <Container>
         <LinearGradient
           colors={[
-            theme.colors.primaryBlue,
+            palette.primaryBlue,
             "#4663D6",
-            theme.colors.primaryBlueLight,
+            palette.primaryBlueLight,
             "#599CE1",
           ]}
           locations={[0.2, 0.3, 0.9, 1]}
@@ -82,7 +107,12 @@ const Home = () => {
             <TextLogo />
             <TopIconRow>
               <Icon name="profileFill" color="white" size={20} />
-              <Icon name="bell" color="white" size={18} />
+              <Icon
+                name="bell"
+                color="white"
+                size={18}
+                onPress={handleToggleTheme}
+              />
             </TopIconRow>
           </TopRow>
           <Title>Melhores de Botucatu</Title>

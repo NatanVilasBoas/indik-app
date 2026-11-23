@@ -1,16 +1,17 @@
-import theme from "@/shared/theme/theme";
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import { useLinkBuilder } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useTheme } from "styled-components/native";
 import { CustomTabBar, CustomTabBarItem, CustomTabBarLabel } from "./styles";
 
 export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { buildHref } = useLinkBuilder();
+  const theme = useTheme();
 
   return (
     <SafeAreaView
       edges={["bottom"]}
-      style={{ backgroundColor: theme.colors.white }}
+      style={{ backgroundColor: theme.colors.tabBarBackground }}
     >
       <CustomTabBar>
         {state.routes.map((route, index) => {
@@ -23,7 +24,9 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
                 : route.name;
 
           const isFocused = state.index === index;
-          const color = isFocused ? theme.colors.black : theme.colors.greyLight;
+          const color = isFocused
+            ? theme.colors.tabBarActive
+            : theme.colors.tabBarInactive;
 
           const onPress = () => {
             const event = navigation.emit({

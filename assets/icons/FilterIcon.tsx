@@ -1,8 +1,8 @@
-import { IconProps } from "@/components/Icon";
+import { IconBase } from "@/components/Icon";
 import React from "react";
 import Svg, { Path } from "react-native-svg";
 
-const FilterIcon = ({ size = 18, color = "black" }: IconProps) => {
+const FilterIcon = ({ size = 18, color = "black" }: IconBase) => {
   return (
     <Svg width={size} height={size} viewBox="0 0 20 18" fill="none">
       <Path

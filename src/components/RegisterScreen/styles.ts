@@ -2,7 +2,7 @@ import { styled } from "styled-components/native";
 
 export const Screen = styled.KeyboardAvoidingView`
   flex: 1;
-  background-color: ${({ theme }) => theme.colors.greyLight2};
+  background-color: ${({ theme }) => theme.colors.backgroundSecondary};
 `;
 
 export const Card = styled.View`
@@ -11,5 +11,5 @@ export const Card = styled.View`
   padding: 24px;
   border-top-left-radius: 16px;
   border-top-right-radius: 16px;
-  background-color: ${({ theme }) => theme.colors.white};
+  background-color: ${({ theme }) => theme.colors.surface};
 `;

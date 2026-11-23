@@ -16,16 +16,13 @@ const BaseRadioButton = ({
   disabled,
 }: BaseRadioButtonProps) => {
   return (
-    <Container
-      disabled={disabled}
-      onPress={() => onToggle && onToggle(!selected)}
-    >
+    <Container disabled={disabled} onPress={() => onToggle?.(!selected)}>
       <RadioCircle selected={!!selected} disabled={disabled}>
         {selected && (
           <SelectedCircle disabled={disabled}>
             <Icon
               name="checkRounded"
-              color={disabled ? "greyLight" : "white"}
+              color={disabled ? "radioDisabled" : "radioSelectedCheck"}
               size={10}
             />
           </SelectedCircle>

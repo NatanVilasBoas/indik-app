@@ -1,15 +1,52 @@
-import theme from "@/shared/theme/theme";
+import {
+  ThemePreference,
+  themePreferenceStorage,
+} from "@/shared/theme/themePreferenceStorage";
+import { ThemeMode, themes } from "@/shared/theme/themes";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
+import { StatusBar } from "expo-status-bar";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { Appearance, useColorScheme } from "react-native";
 import { ThemeProvider as StyledThemeProvider } from "styled-components";
+
+SplashScreen.preventAutoHideAsync();
+
+interface ThemeModeContextValue {
+  /** Tema efetivamente aplicado. */
+  mode: ThemeMode;
+  /** Escolha do usuário: seguir o SO ou forçar light/dark. */
+  preference: ThemePreference;
+  setPreference: (preference: ThemePreference) => void;
+}
+
+const ThemeModeContext = createContext<ThemeModeContextValue | null>(null);
+
+export const useThemeMode = () => {
+  const context = useContext(ThemeModeContext);
+
+  if (!context) {
+    throw new Error("useThemeMode deve ser usado dentro do ThemeProvider");
+  }
+
+  return context;
+};
 
 export default function ThemeProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  SplashScreen.preventAutoHideAsync();
+  const systemScheme = useColorScheme();
+  const [preference, setPreferenceState] = useState<ThemePreference>("system");
+  const [preferenceLoaded, setPreferenceLoaded] = useState(false);
 
   const [fontsLoaded] = useFonts({
     DMSansBold: require("../../assets/fonts/Dm_Sans/DMSans-Bold.ttf"),
@@ -37,10 +74,48 @@ export default function ThemeProvider({
   });
 
   useEffect(() => {
-    if (fontsLoaded) {
+    themePreferenceStorage.load().then((stored) => {
+      setPreferenceState(stored);
+      setPreferenceLoaded(true);
+    });
+  }, []);
+
+  // Faz componentes nativos (teclado, alertas, date picker) seguirem o tema.
+  // `null` devolve o controle para o SO.
+  useEffect(() => {
+    if (!preferenceLoaded) return;
+    Appearance.setColorScheme(preference === "system" ? null : preference);
+  }, [preference, preferenceLoaded]);
+
+  useEffect(() => {
+    if (fontsLoaded && preferenceLoaded) {
       SplashScreen.hideAsync();
     }
-  }, [fontsLoaded]);
+  }, [fontsLoaded, preferenceLoaded]);
 
-  return <StyledThemeProvider theme={theme}>{children}</StyledThemeProvider>;
+  const setPreference = useCallback((next: ThemePreference) => {
+    setPreferenceState(next);
+    themePreferenceStorage.save(next);
+  }, []);
+
+  const mode: ThemeMode =
+    preference === "system"
+      ? systemScheme === "dark"
+        ? "dark"
+        : "light"
+      : preference;
+
+  const contextValue = useMemo(
+    () => ({ mode, preference, setPreference }),
+    [mode, preference, setPreference],
+  );
+
+  return (
+    <ThemeModeContext.Provider value={contextValue}>
+      <StyledThemeProvider theme={themes[mode]}>
+        <StatusBar style={mode === "dark" ? "light" : "dark"} />
+        {children}
+      </StyledThemeProvider>
+    </ThemeModeContext.Provider>
+  );
 }

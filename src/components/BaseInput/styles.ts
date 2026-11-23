@@ -9,5 +9,7 @@ export const StyledInput = styled.TextInput<StyledInputProps>`
   font-family: ${(props) => props.theme.fonts.UnageoRegular};
   font-size: ${(props) => props.theme.fonts.sizeSmall}px;
   color: ${(props) =>
-    props.disabled ? props.theme.colors.greyMedium : props.theme.colors.black};
+    props.disabled
+      ? props.theme.colors.textDisabled
+      : props.theme.colors.textPrimary};
 `;

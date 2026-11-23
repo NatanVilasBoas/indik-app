@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { TextInputProps, ViewStyle } from "react-native";
+import { useTheme } from "styled-components/native";
 import BaseInputContainer from "../BaseInputContainer";
 import Icon from "../Icon";
 import { StyledInput } from "./styles";
@@ -28,6 +29,7 @@ export default function BaseInput({
   showLockIcon = true,
   ...props
 }: BaseInputProps) {
+  const theme = useTheme();
   const [isFocused, setIsFocused] = useState(false);
 
   const handleClearInput = () => {
@@ -46,15 +48,13 @@ export default function BaseInput({
       leftIcon={leftIcon}
       containerStyle={containerStyle}
       rightIcon={
-        rightIcon ? (
-          rightIcon
-        ) : (
+        rightIcon || (
           <>
             {value !== "" && disabled === false && isFocused && (
               <Icon name="clear" onPress={handleClearInput} color="grey" />
             )}
             {disabled && showLockIcon && (
-              <Icon name="lockThin" color="black" size={18} />
+              <Icon name="lockThin" color="icon" size={18} />
             )}
           </>
         )
@@ -68,6 +68,7 @@ export default function BaseInput({
         onChangeText={onChangeText}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
+        placeholderTextColor={theme.colors.placeholder}
         {...props}
       />
     </BaseInputContainer>
