@@ -1,10 +1,19 @@
+import { api } from "@/services/api";
 import { configureStore } from "@reduxjs/toolkit";
+import { listenerMiddleware } from "./listeners";
+import { AuthSlice } from "./slices/auth";
 import { RegisterSlice } from "./slices/register";
 
 export const store = configureStore({
   reducer: {
     register: RegisterSlice.reducer,
+    auth: AuthSlice.reducer,
+    [api.reducerPath]: api.reducer,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware()
+      .prepend(listenerMiddleware.middleware)
+      .concat(api.middleware),
   enhancers: (getDefaultEnhancers) => {
     if (__DEV__) {
       // Keep the development-only debugger out of production bundles.

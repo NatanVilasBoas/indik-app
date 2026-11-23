@@ -14,7 +14,6 @@ const initialState: RegisterState = {
     freeTimePreferences: [],
     musicPreferences: [],
     weekDayPreferences: [],
-    password: "",
   },
 };
 

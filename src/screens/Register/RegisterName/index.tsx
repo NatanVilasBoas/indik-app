@@ -12,12 +12,15 @@ const RegisterName = ({ handleContinue }: RegisterScreensBaseProps) => {
   const dispatch = useDispatch();
   const [name, setName] = useState("");
 
-  const buttonDisabled = name.trim().length < 3;
+  // Sobrenome é opcional: com um único nome, lastName vai como "" para a API
+  // (ver splitFullName em shared/utils/formatters).
+  const nameParts = name.trim().split(/\s+/).filter(Boolean);
+  const buttonDisabled = nameParts.length === 0 || nameParts[0].length < 2;
 
   const handleContinuePress = () => {
     dispatch(
       RegisterActions.setRegisterData({
-        name,
+        name: nameParts.join(" "),
       }),
     );
     handleContinue();
@@ -31,6 +34,9 @@ const RegisterName = ({ handleContinue }: RegisterScreensBaseProps) => {
           placeholder="Digite seu nome aqui"
           value={name}
           onChangeText={setName}
+          autoCapitalize="words"
+          autoComplete="name"
+          textContentType="name"
         />
       </View>
       <CTAButton disabled={buttonDisabled} onPress={handleContinuePress}>

@@ -32,6 +32,7 @@ yarn-error.*
 
 # local env files
 .env*.local
+.env
 
 # typescript
 *.tsbuildinfo
@@ -43,5 +44,5 @@ graphify-out/
 app-example
 
 # Expo CNG: pastas nativas geradas por `npx expo prebuild`
-/android
-/ios
+android/
+ios/

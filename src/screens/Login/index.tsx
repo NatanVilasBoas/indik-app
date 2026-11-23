@@ -1,14 +1,18 @@
 import BaseButton from "@/components/BaseButton";
 import BaseInput from "@/components/BaseInput";
 import BasePasswordInput from "@/components/BasePasswordInput";
-import { RootState } from "@/store";
+import { useSignInMutation } from "@/services/endpoints/auth";
+import { useLazyGetProfileQuery } from "@/services/endpoints/user";
+import { getApiErrorMessage } from "@/services/utils/getApiErrorMessage";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { AuthActions } from "@/store/slices/auth";
 import { RegisterActions } from "@/store/slices/register";
 import { useFocusEffect, useRouter } from "expo-router";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import { Image, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
-import { useDispatch, useSelector } from "react-redux";
 import Loading from "../Loading";
+import { useRestoreSession } from "./hooks/useRestoreSession";
 import {
   ButtonContainer,
   Container,
@@ -20,11 +24,19 @@ import {
 } from "./styles";
 
 const Login = () => {
-  const { registerData } = useSelector((state: RootState) => state.register);
-  const [loading, setLoading] = useState(false);
-  const dispatch = useDispatch();
-  const [email, setEmail] = useState("");
+  const { registerData } = useAppSelector((state) => state.register);
+  const dispatch = useAppDispatch();
   const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const { isRestoring } = useRestoreSession();
+  const [signIn, { isLoading: isSigningIn }] = useSignInMutation();
+  const [getProfile, { isFetching: isFetchingProfile }] =
+    useLazyGetProfileQuery();
+
+  const isLoading = isRestoring || isSigningIn || isFetchingProfile;
+  const loginDisabled = !email.trim() || !password;
 
   useFocusEffect(
     useCallback(() => {
@@ -35,29 +47,45 @@ const Login = () => {
     }, [registerData, dispatch]),
   );
 
-  const handleLogin = () => {
-    Toast.show({
-      type: "success",
-      text1: "Login realizado com sucesso!",
-    });
-    setLoading(true);
-  };
-
-  useEffect(() => {
-    if (loading) {
-      // Simulate a login process
-      setTimeout(() => {
-        setLoading(false);
-        router.push("/authenticated");
-      }, 3000);
+  const handleLogin = async () => {
+    try {
+      await signIn({
+        email: email.trim().toLowerCase(),
+        password,
+      }).unwrap();
+    } catch (error) {
+      Toast.show({
+        type: "error",
+        text1: "Não foi possível entrar",
+        text2: getApiErrorMessage(error, "Verifique seu e-mail e senha."),
+      });
+      return;
     }
-  }, [loading, router]);
+
+    try {
+      await getProfile().unwrap();
+
+      Toast.show({
+        type: "success",
+        text1: "Login realizado com sucesso!",
+      });
+      setPassword("");
+      router.replace("/authenticated");
+    } catch (error) {
+      dispatch(AuthActions.logout());
+      Toast.show({
+        type: "error",
+        text1: "Não foi possível carregar seu perfil",
+        text2: getApiErrorMessage(error),
+      });
+    }
+  };
 
   const handleRegister = () => {
     router.push("/register");
   };
 
-  if (loading) {
+  if (isLoading) {
     return <Loading />;
   }
 
@@ -68,15 +96,30 @@ const Login = () => {
       </ImageContainer>
       <FormContainer>
         <BaseInput
-          placeholder="Usuário ou E-mail"
+          placeholder="E-mail"
           value={email}
-          onChangeText={(text) => setEmail(text)}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoComplete="email"
+          textContentType="emailAddress"
         />
-        <BasePasswordInput placeholder="Digite sua senha" />
+        <BasePasswordInput
+          placeholder="Digite sua senha"
+          value={password}
+          onChangeText={setPassword}
+          autoComplete="current-password"
+          textContentType="password"
+          onSubmitEditing={loginDisabled ? undefined : handleLogin}
+        />
         <BaseButton variant="link" title="Esqueci minha senha" />
       </FormContainer>
       <ButtonContainer>
-        <BaseButton variant="secondary" title="Entrar" onPress={handleLogin} />
+        <BaseButton
+          variant="secondary"
+          title="Entrar"
+          onPress={handleLogin}
+          disabled={loginDisabled}
+        />
         <BaseButton
           variant="ghostLight"
           leftIcon={"google"}

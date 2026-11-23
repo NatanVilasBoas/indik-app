@@ -39,6 +39,18 @@ export const birthDateSchema = yup.object({
         return this.createError({ message: "A data não pode ser futura" });
       }
 
+      const minAgeDate = new Date(
+        today.getFullYear() - 18,
+        today.getMonth(),
+        today.getDate(),
+      );
+
+      if (date > minAgeDate) {
+        return this.createError({
+          message: "Você precisa ter pelo menos 18 anos",
+        });
+      }
+
       if (date < minDate) {
         return this.createError({
           message: "A data não pode ser superior a 100 anos",

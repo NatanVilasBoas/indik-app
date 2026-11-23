@@ -6,7 +6,7 @@ const RegisterNameRoute = () => {
   const router = useRouter();
 
   const handleContinue = () => {
-    router.push("/register/birthdate");
+    router.push("/register/phone");
   };
 
   return <RegisterName handleContinue={handleContinue} />;
