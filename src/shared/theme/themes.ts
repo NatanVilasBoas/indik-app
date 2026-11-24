@@ -18,6 +18,8 @@ export interface ThemeColors {
   textPrimary: string;
   textSecondary: string;
   textMuted: string;
+  textSubtle: string;
+  textPrice: string;
   textDisabled: string;
   textLink: string;
   placeholder: string;
@@ -87,6 +89,8 @@ const lightColors: ThemeColors = {
   textPrimary: palette.black,
   textSecondary: palette.greyMedium2,
   textMuted: palette.greyMedium,
+  textSubtle: "rgba(27, 27, 27, 0.5)",
+  textPrice: "#0E9446",
   textDisabled: palette.greyMedium,
   textLink: palette.black,
   placeholder: palette.greyMedium2,
@@ -147,6 +151,8 @@ const darkColors: ThemeColors = {
   textPrimary: "#E4EBF0",
   textSecondary: "#BDC7D6",
   textMuted: "rgba(228, 235, 240, 0.6)",
+  textSubtle: "#7B7D84",
+  textPrice: "#24E886",
   textDisabled: "#7B7D84",
   textLink: palette.activeColor,
   placeholder: "#7B7D84",
