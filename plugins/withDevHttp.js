@@ -2,6 +2,10 @@
 // O Info.plist versionado mantém NSAllowsArbitraryLoads=false; esta fase de
 // build altera somente o Info.plist gerado do app quando CONFIGURATION=Debug,
 // então builds Release continuam com o ATS padrão.
+//
+// Importante: se NSAllowsLocalNetworking estiver presente, o iOS IGNORA
+// NSAllowsArbitraryLoads. Por isso a chave é removida no Debug
+// (NSAllowsArbitraryLoads já libera a rede local também).
 const { withXcodeProject } = require("expo/config-plugins");
 
 const PHASE_NAME = "[Dev] Allow HTTP in Debug (ATS)";
@@ -10,6 +14,7 @@ const SHELL_SCRIPT = [
   'if [ "$CONFIGURATION" = "Debug" ]; then',
   '  PLIST="$TARGET_BUILD_DIR/$INFOPLIST_PATH"',
   '  /usr/libexec/PlistBuddy -c "Set :NSAppTransportSecurity:NSAllowsArbitraryLoads true" "$PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" "$PLIST"',
+  '  /usr/libexec/PlistBuddy -c "Delete :NSAppTransportSecurity:NSAllowsLocalNetworking" "$PLIST" 2>/dev/null || true',
   '  echo "ATS: NSAllowsArbitraryLoads habilitado (Debug)"',
   "fi",
   "",
@@ -17,13 +22,17 @@ const SHELL_SCRIPT = [
 
 const addDevHttpPhase = (project) => {
   const phases = project.hash.project.objects.PBXShellScriptBuildPhase ?? {};
-  const alreadyAdded = Object.values(phases).some(
+  const existing = Object.values(phases).find(
     (phase) =>
       typeof phase === "object" &&
       (phase.name === PHASE_NAME || phase.name === `"${PHASE_NAME}"`),
   );
 
-  if (alreadyAdded) return project;
+  if (existing) {
+    // Mantém o script atualizado em projetos gerados por versões antigas.
+    existing.shellScript = `"${SHELL_SCRIPT.replace(/"/g, '\\"')}"`;
+    return project;
+  }
 
   project.addBuildPhase(
     [],
