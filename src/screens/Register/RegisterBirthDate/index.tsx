@@ -97,7 +97,7 @@ const RegisterBirthDate = ({ handleContinue }: RegisterScreensBaseProps) => {
         <Text style={{ color: "red", marginTop: 4 }}>{errorMessage}</Text>
       </View>
 
-      <CTAButton disabled={buttonDisabled} onPress={handleSubmit(onSubmit)}>
+      <CTAButton disabled={buttonDisabled} onPress={() => handleSubmit(onSubmit)()}>
         <Icon
           name="arrowRight"
           color={buttonDisabled ? "onDisabled" : "onPrimary"}

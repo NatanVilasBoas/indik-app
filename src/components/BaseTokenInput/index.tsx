@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import {
   NativeSyntheticEvent,
-  TextInput,
+  TextInputInstance,
   useWindowDimensions,
 } from "react-native";
 import { Container, Input } from "./styles";
@@ -21,7 +21,7 @@ const BaseTokenInput = ({
   length = DEFAULT_LENGTH,
   disabled = false,
 }: BaseTokenInputProps) => {
-  const inputsRef = useRef<(TextInput | null)[]>([]);
+  const inputsRef = useRef<(TextInputInstance | null)[]>([]);
   const [isAnyFocused, setIsAnyFocused] = useState(false);
   const { width: screenWidth } = useWindowDimensions();
 

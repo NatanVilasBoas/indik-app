@@ -1,10 +1,15 @@
-import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
-import { useLinkBuilder } from "@react-navigation/native";
+import { useLinkBuilder } from "expo-router/react-navigation";
+import type { BottomTabBarProps } from "expo-router/tabs";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "styled-components/native";
 import { CustomTabBar, CustomTabBarItem, CustomTabBarLabel } from "./styles";
 
-export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
+export function TabBar({
+  state,
+  descriptors,
+  emitter,
+  navigateToTab,
+}: BottomTabBarProps) {
   const { buildHref } = useLinkBuilder();
   const theme = useTheme();
 
@@ -29,19 +34,19 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
             : theme.colors.tabBarInactive;
 
           const onPress = () => {
-            const event = navigation.emit({
+            const event = emitter.emit({
               type: "tabPress",
               target: route.key,
               canPreventDefault: true,
             });
 
             if (!isFocused && !event.defaultPrevented) {
-              navigation.navigate(route.name, route.params);
+              navigateToTab(route.key);
             }
           };
 
           const onLongPress = () => {
-            navigation.emit({
+            emitter.emit({
               type: "tabLongPress",
               target: route.key,
             });

@@ -81,10 +81,12 @@ export default function ThemeProvider({
   }, []);
 
   // Faz componentes nativos (teclado, alertas, date picker) seguirem o tema.
-  // `null` devolve o controle para o SO.
+  // `unspecified` devolve o controle para o SO.
   useEffect(() => {
     if (!preferenceLoaded) return;
-    Appearance.setColorScheme(preference === "system" ? null : preference);
+    Appearance.setColorScheme(
+      preference === "system" ? "unspecified" : preference,
+    );
   }, [preference, preferenceLoaded]);
 
   useEffect(() => {
