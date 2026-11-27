@@ -4,16 +4,18 @@ import { styled } from "styled-components/native";
 
 export const Container = styled.ScrollView.attrs({
   bounces: false,
-  contentContainerStyle: {
-    flex: 1,
-  },
-})``;
+  showsVerticalScrollIndicator: false,
+  contentContainerStyle: { paddingBottom: 24 },
+})`
+  flex: 1;
+  background-color: ${({ theme }) => theme.colors.background};
+`;
 
-export const TopContent = styled.View`
-  justify-content: space-between;
+export const TopSection = styled.View`
   align-items: center;
   width: 100%;
-  height: 59%;
+  padding-bottom: 48px;
+  overflow: hidden;
 `;
 
 export const TopRow = styled.View`
@@ -39,6 +41,12 @@ export const TopIconRow = styled(LinearGradient).attrs({
   border-radius: 100px;
 `;
 
+export const TitleContainer = styled.View`
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 32px;
+`;
+
 export const Title = styled.Text`
   font-size: ${({ theme }) => theme.fonts.sizeExtraLarge + 2}px;
   font-family: ${({ theme }) => theme.fonts.UnageoSemiBold};
@@ -49,24 +57,15 @@ export const Subtitle = styled.Text`
   font-size: ${({ theme }) => theme.fonts.sizeSmall}px;
   font-family: ${({ theme }) => theme.fonts.UnageoRegular};
   color: ${({ theme }) => theme.palette.white};
-  margin-top: 4px;
 `;
 
-export const BottomBackground = styled.View`
-  position: absolute;
-  bottom: 0;
+export const SearchContainer = styled.View`
+  margin-top: -28px;
+  padding: 0 16px;
+  z-index: 1;
+`;
+
+export const ContentSection = styled.View`
+  padding-top: 16px;
   background-color: ${({ theme }) => theme.colors.background};
-  height: 35%;
-  width: 100%;
-`;
-
-export const BottomContent = styled.View`
-  position: absolute;
-  bottom: 0;
-  padding: 16px;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: flex-start;
-  width: 100%;
-  height: 41%;
 `;

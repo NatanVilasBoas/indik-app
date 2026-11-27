@@ -1,5 +1,6 @@
 import Icon from "@/components/Icon";
 import { Store } from "@/shared/interfaces/store";
+import { formatPrice } from "@/shared/utils/formatters";
 import { Image } from "expo-image";
 import React from "react";
 import { useWindowDimensions } from "react-native";
@@ -61,10 +62,5 @@ const Card = ({ store }: CardProps) => {
     </CardContainer>
   );
 };
-
-const formatPrice = (value: number) =>
-  new Intl.NumberFormat("pt-BR", {
-    maximumFractionDigits: 0,
-  }).format(Math.floor(value));
 
 export default Card;

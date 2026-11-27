@@ -50,3 +50,11 @@ export const splitFullName = (fullName: string) => {
   const [firstName = "", ...rest] = fullName.trim().split(/\s+/);
   return { firstName, lastName: rest.join(" ") };
 };
+
+/**
+ * Formata um valor em reais sem casas decimais (ex.: 1200 -> "1.200").
+ */
+export const formatPrice = (value: number) =>
+  new Intl.NumberFormat("pt-BR", {
+    maximumFractionDigits: 0,
+  }).format(Math.floor(value));

@@ -1,4 +1,4 @@
-import { PlatformPressable } from "@react-navigation/elements";
+import { PlatformPressable } from "expo-router/react-navigation";
 import { styled } from "styled-components/native";
 
 export const CustomTabBar = styled.View`

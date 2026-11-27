@@ -1,61 +1,33 @@
 import Icon from "@/components/Icon";
 import TextLogo from "@/components/TextLogo";
 import { useThemeMode } from "@/providers/ThemeProvider";
-import { Store } from "@/shared/interfaces/store";
+import {
+  bestStoresMock,
+  categoriesMock,
+  madeForYouMock,
+} from "@/shared/mocks/home";
 import { ThemePreference } from "@/shared/theme/themePreferenceStorage";
 import { palette } from "@/shared/theme/tokens";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
+import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 import Carousel from "./components/Carousel";
+import CategoryList from "./components/CategoryList";
+import MadeForYou from "./components/MadeForYou";
 import SearchInput from "./components/SearchInput";
 import {
-  BottomBackground,
-  BottomContent,
   Container,
+  ContentSection,
+  SearchContainer,
   Subtitle,
   Title,
-  TopContent,
+  TitleContainer,
   TopIconRow,
   TopRow,
+  TopSection,
 } from "./styles";
-
-const mockStoreData: Store[] = [
-  {
-    id: "1",
-    image:
-      "https://images.pexels.com/photos/31089991/pexels-photo-31089991.jpeg",
-    name: "Mariazinha",
-    address: "Rua Pedro de Almeida Pires, 209",
-    category: "Padaria",
-    distance: "2km",
-    minValue: 40.5,
-    maxValue: 120,
-  },
-  {
-    id: "2",
-    image:
-      "https://images.pexels.com/photos/18090414/pexels-photo-18090414.jpeg",
-    name: "Brasa Hamburgueria",
-    address: "Av Leonardo Vilas Boas, 3029",
-    category: "Hamburgueria",
-    distance: "2km",
-    minValue: 32,
-    maxValue: 80,
-  },
-  {
-    id: "3",
-    image:
-      "https://images.pexels.com/photos/39422920/pexels-photo-39422920.jpeg",
-    name: "Pizzaria do Zé",
-    address: "Rua Alberto Santos Dumont, 123",
-    category: "Pizzaria",
-    distance: "2km",
-    minValue: 60,
-    maxValue: 120,
-  },
-];
 
 // Ciclo temporário de teste: Sistema -> Claro -> Escuro -> Sistema.
 const nextPreference: Record<ThemePreference, ThemePreference> = {
@@ -86,23 +58,17 @@ const Home = () => {
       style={{ flex: 1, backgroundColor: palette.primaryBlue }}
     >
       <Container>
-        <LinearGradient
-          colors={[
-            palette.primaryBlue,
-            "#4663D6",
-            palette.primaryBlueLight,
-            "#599CE1",
-          ]}
-          locations={[0.2, 0.3, 0.9, 1]}
-          style={{
-            position: "absolute",
-            top: 0,
-            width: "100%",
-            height: "67%",
-          }}
-        />
-        <BottomBackground />
-        <TopContent>
+        <TopSection>
+          <LinearGradient
+            colors={[
+              palette.primaryBlue,
+              "#4663D6",
+              palette.primaryBlueLight,
+              "#599CE1",
+            ]}
+            locations={[0.2, 0.3, 0.9, 1]}
+            style={StyleSheet.absoluteFill}
+          />
           <TopRow>
             <TextLogo />
             <TopIconRow>
@@ -115,17 +81,23 @@ const Home = () => {
               />
             </TopIconRow>
           </TopRow>
-          <Title>Melhores de Botucatu</Title>
-          <Subtitle>Recomendações baseadas na sua manhã</Subtitle>
-          <Carousel data={mockStoreData} />
-        </TopContent>
-        <BottomContent>
+          <TitleContainer>
+            <Title>Melhores de Botucatu</Title>
+            <Subtitle>Recomendações baseadas na sua manhã</Subtitle>
+          </TitleContainer>
+          <Carousel data={bestStoresMock} />
+        </TopSection>
+        <SearchContainer>
           <SearchInput
             onChangeText={() => {}}
             value=""
             placeholder="Busque o que fazer aqui"
           />
-        </BottomContent>
+        </SearchContainer>
+        <ContentSection>
+          <CategoryList data={categoriesMock} />
+          <MadeForYou data={madeForYouMock} />
+        </ContentSection>
       </Container>
     </SafeAreaView>
   );

@@ -8,6 +8,8 @@ import { ArrowRightIcon } from "../../../assets/icons/ArrowRightIcon";
 import BellIcon from "../../../assets/icons/BellIcon";
 import BreadIcon from "../../../assets/icons/BreadIcon";
 import { CheckIcon } from "../../../assets/icons/CheckIcon";
+import ChevronRightIcon from "../../../assets/icons/ChevronRightIcon";
+import CoffeeIcon from "../../../assets/icons/CoffeeIcon";
 import CheckRoundedIcon from "../../../assets/icons/CheckRoundedIcon";
 import { ClearIcon } from "../../../assets/icons/ClearIcon";
 import { ErrorIcon } from "../../../assets/icons/ErrorIcon";
@@ -16,6 +18,7 @@ import EyeOpenIcon from "../../../assets/icons/EyeOpenIcon";
 import FilterIcon from "../../../assets/icons/FilterIcon";
 import { GoogleIcon } from "../../../assets/icons/GoogleIcon";
 import HeartIcon from "../../../assets/icons/HeartIcon";
+import HeartOutlineIcon from "../../../assets/icons/HeartOutlineIcon";
 import HomeIcon from "../../../assets/icons/HomeIcon";
 import HomeIconFill from "../../../assets/icons/HomeIconFill";
 import LinkIcon from "../../../assets/icons/LinkIcon";
@@ -30,6 +33,7 @@ import { ProfileIcon } from "../../../assets/icons/ProfileIcon";
 import RestaurantIcon from "../../../assets/icons/RestaurantIcon";
 import SearchIcon from "../../../assets/icons/SearchIcon";
 import SearchIndikaIcon from "../../../assets/icons/SearchIndikaIcon";
+import SportIcon from "../../../assets/icons/SportIcon";
 
 const iconRegistry = {
   clear: ClearIcon,
@@ -58,6 +62,10 @@ const iconRegistry = {
   filter: FilterIcon,
   bread: BreadIcon,
   heart: HeartIcon,
+  heartOutline: HeartOutlineIcon,
+  chevronRight: ChevronRightIcon,
+  coffee: CoffeeIcon,
+  sport: SportIcon,
   pin: PinIcon,
   restaurant: RestaurantIcon,
 };

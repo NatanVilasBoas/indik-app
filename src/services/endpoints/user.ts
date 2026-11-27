@@ -1,5 +1,7 @@
+import { env } from "@/config/env";
 import { AuthActions } from "@/store/slices/auth";
 import { api } from "../api";
+import { mockGetProfile } from "../mocks/auth";
 import { ApiResponse, CreateUserRequest, User } from "../types";
 
 export const userApi = api.injectEndpoints({
@@ -13,8 +15,12 @@ export const userApi = api.injectEndpoints({
       transformResponse: (response: ApiResponse<User>) => response.data,
     }),
     getProfile: builder.query<User, void>({
-      query: () => "/user/profile",
-      transformResponse: (response: ApiResponse<User>) => response.data,
+      ...(env.mockAuth
+        ? { queryFn: mockGetProfile }
+        : {
+            query: () => "/user/profile",
+            transformResponse: (response: ApiResponse<User>) => response.data,
+          }),
       providesTags: ["User"],
       async onQueryStarted(_, { dispatch, queryFulfilled }) {
         try {
