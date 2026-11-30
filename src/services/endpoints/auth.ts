@@ -27,7 +27,22 @@ export const authApi = api.injectEndpoints({
         }
       },
     }),
+    logout: builder.mutation<void, void>({
+      query: () => ({
+        url: "/auth/logout",
+        method: "GET",
+      }),
+      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+        try {
+          await queryFulfilled;
+        } catch {
+          // Mesmo se a API falhar, a sessão local é encerrada.
+        } finally {
+          dispatch(AuthActions.logout());
+        }
+      },
+    }),
   }),
 });
 
-export const { useSignInMutation } = authApi;
+export const { useSignInMutation, useLogoutMutation } = authApi;

@@ -76,6 +76,19 @@ export interface ThemeColors {
   tabBarActive: string;
   tabBarInactive: string;
 
+  // Perfil
+  profileHeaderStart: string;
+  profileHeaderEnd: string;
+  profileActionBackground: string;
+  profileActionBorder: string;
+  dayItemBackground: string;
+  dayItemText: string;
+  dayItemSelectedBackground: string;
+  dayItemSelectedText: string;
+
+  // Feedback
+  danger: string;
+
   // Logo
   logoTint?: string;
 }
@@ -139,6 +152,17 @@ const lightColors: ThemeColors = {
   tabBarActive: palette.black,
   tabBarInactive: palette.greyMedium3,
 
+  profileHeaderStart: "#F4F6FD",
+  profileHeaderEnd: "#C9D2F5",
+  profileActionBackground: palette.white,
+  profileActionBorder: palette.greyLight,
+  dayItemBackground: palette.greyLight2,
+  dayItemText: palette.black,
+  dayItemSelectedBackground: palette.black,
+  dayItemSelectedText: "#24E886",
+
+  danger: palette.error2,
+
   logoTint: undefined,
 };
 
@@ -200,6 +224,17 @@ const darkColors: ThemeColors = {
   tabBarActiveBackground: "#1A1A1A",
   tabBarActive: "#6EF074",
   tabBarInactive: "#BDC7D6",
+
+  profileHeaderStart: palette.black,
+  profileHeaderEnd: "#04070D",
+  profileActionBackground: "#1A1E28",
+  profileActionBorder: "#282D38",
+  dayItemBackground: "#282D38",
+  dayItemText: "#BDC7D6",
+  dayItemSelectedBackground: "#BDC7D6",
+  dayItemSelectedText: "#04070D",
+
+  danger: palette.error2,
 
   logoTint: palette.primary,
 };

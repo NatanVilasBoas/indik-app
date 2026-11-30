@@ -1,12 +1,7 @@
-import React from "react";
-import { Text, View } from "react-native";
+import Profile from "@/screens/Authenticated/Profile";
 
-const profile = () => {
-  return (
-    <View>
-      <Text>profile</Text>
-    </View>
-  );
+const AuthenticatedProfile = () => {
+  return <Profile />;
 };
 
-export default profile;
+export default AuthenticatedProfile;

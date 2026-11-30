@@ -34,6 +34,14 @@ import RestaurantIcon from "../../../assets/icons/RestaurantIcon";
 import SearchIcon from "../../../assets/icons/SearchIcon";
 import SearchIndikaIcon from "../../../assets/icons/SearchIndikaIcon";
 import SportIcon from "../../../assets/icons/SportIcon";
+import CalendarLoveIcon from "../../../assets/icons/CalendarLoveIcon";
+import EditIcon from "../../../assets/icons/EditIcon";
+import HistoryIcon from "../../../assets/icons/HistoryIcon";
+import LogoutIcon from "../../../assets/icons/LogoutIcon";
+import MapSearchIcon from "../../../assets/icons/MapSearchIcon";
+import QuestionIcon from "../../../assets/icons/QuestionIcon";
+import ShieldIcon from "../../../assets/icons/ShieldIcon";
+import UserIcon from "../../../assets/icons/UserIcon";
 
 const iconRegistry = {
   clear: ClearIcon,
@@ -68,6 +76,14 @@ const iconRegistry = {
   sport: SportIcon,
   pin: PinIcon,
   restaurant: RestaurantIcon,
+  calendarLove: CalendarLoveIcon,
+  edit: EditIcon,
+  history: HistoryIcon,
+  logout: LogoutIcon,
+  mapSearch: MapSearchIcon,
+  question: QuestionIcon,
+  shield: ShieldIcon,
+  user: UserIcon,
 };
 
 export interface IconProps {
