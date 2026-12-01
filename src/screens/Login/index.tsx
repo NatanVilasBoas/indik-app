@@ -8,7 +8,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { AuthActions } from "@/store/slices/auth";
 import { RegisterActions } from "@/store/slices/register";
 import { useFocusEffect, useRouter } from "expo-router";
-import React, { useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { Image, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
 import { useTheme } from "styled-components/native";
@@ -84,7 +84,13 @@ const Login = () => {
   };
 
   const handleRegister = () => {
-    router.push("/register");
+    // router.push("/register");
+    Toast.show({
+      type: "error",
+      text1: "Funcionalidade ainda não implementada",
+      text2:
+        "A tela de registro ainda não foi implementada. Aguarde futuras atualizações.",
+    });
   };
 
   if (isLoading) {
