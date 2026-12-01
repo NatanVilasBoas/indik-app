@@ -1,3 +1,4 @@
+import GradientText from "@/components/GradientText";
 import Icon, { IconName } from "@/components/Icon";
 import { useAppSelector } from "@/store/hooks";
 import { LinearGradient } from "expo-linear-gradient";
@@ -20,6 +21,7 @@ import {
   CardTitle,
   Container,
   Content,
+  DAY_ITEM_SIZE,
   DayItem,
   DayLabel,
   DaysRow,
@@ -151,9 +153,24 @@ const Profile = () => {
               <DaysRow>
                 {weekDays.map((day, index) => {
                   const selected = outingDaysMock.includes(index);
+                  const gradient = theme.gradients.dayItemSelectedText;
+
                   return (
                     <DayItem key={index} $selected={selected}>
-                      <DayLabel $selected={selected}>{day}</DayLabel>
+                      {selected && gradient ? (
+                        <GradientText
+                          colors={gradient}
+                          fontSize={theme.fonts.sizeTiny}
+                          fontFamily={theme.fonts.DMSansBold}
+                          width={DAY_ITEM_SIZE}
+                          height={DAY_ITEM_SIZE}
+                          radius={DAY_ITEM_SIZE / 3}
+                        >
+                          {day}
+                        </GradientText>
+                      ) : (
+                        <DayLabel $selected={selected}>{day}</DayLabel>
+                      )}
                     </DayItem>
                   );
                 })}

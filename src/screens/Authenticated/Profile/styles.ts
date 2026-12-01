@@ -148,10 +148,12 @@ export const DaysRow = styled.View`
   justify-content: space-between;
 `;
 
+export const DAY_ITEM_SIZE = 36;
+
 export const DayItem = styled.View<{ $selected: boolean }>`
-  width: 36px;
-  height: 36px;
-  border-radius: 18px;
+  width: ${DAY_ITEM_SIZE}px;
+  height: ${DAY_ITEM_SIZE}px;
+  border-radius: ${DAY_ITEM_SIZE / 2}px;
   align-items: center;
   justify-content: center;
   background-color: ${({ theme, $selected }) =>
@@ -162,7 +164,7 @@ export const DayItem = styled.View<{ $selected: boolean }>`
 
 export const DayLabel = styled.Text<{ $selected: boolean }>`
   font-size: ${({ theme }) => theme.fonts.sizeTiny}px;
-  font-family: ${({ theme }) => theme.fonts.DMSansMedium};
+  font-family: ${({ theme }) => theme.fonts.DMSansBold};
   color: ${({ theme, $selected }) =>
     $selected ? theme.colors.dayItemSelectedText : theme.colors.dayItemText};
 `;

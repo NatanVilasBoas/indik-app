@@ -1,4 +1,4 @@
-import { ThemeColor } from "@/shared/theme/themes";
+import { GradientColors, ThemeColor } from "@/shared/theme/themes";
 import { PaletteColor } from "@/shared/theme/tokens";
 import { Pressable, StyleProp, View, ViewStyle } from "react-native";
 import { DefaultTheme, useTheme } from "styled-components/native";
@@ -95,6 +95,8 @@ export interface IconProps {
   onPress?: () => void;
   testID?: string;
   strokeWidth?: string | number;
+  /** Pinta o ícone com gradiente no lugar de `color` (só ícones que suportam). */
+  gradient?: GradientColors | null;
 }
 
 export interface IconBase {
@@ -102,6 +104,7 @@ export interface IconBase {
   color?: string;
   strokeWidth?: string | number;
   style?: StyleProp<ViewStyle>;
+  gradient?: GradientColors;
 }
 
 type IconType = typeof iconRegistry;
@@ -129,6 +132,7 @@ export default function Icon({
   style,
   testID,
   strokeWidth = 0.5,
+  gradient,
 }: IconProps) {
   const theme = useTheme();
   const iconColor = resolveIconColor(theme, color);
@@ -146,6 +150,7 @@ export default function Icon({
           color={iconColor}
           size={size}
           style={style}
+          gradient={gradient ?? undefined}
         />
       </Pressable>
     );
@@ -153,7 +158,12 @@ export default function Icon({
 
   return (
     <View style={style}>
-      <SVGIcon color={iconColor} size={size} strokeWidth={strokeWidth} />
+      <SVGIcon
+        color={iconColor}
+        size={size}
+        strokeWidth={strokeWidth}
+        gradient={gradient ?? undefined}
+      />
     </View>
   );
 }

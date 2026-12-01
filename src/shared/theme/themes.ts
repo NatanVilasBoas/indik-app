@@ -239,16 +239,45 @@ const darkColors: ThemeColors = {
   logoTint: palette.primary,
 };
 
-const buildTheme = (mode: ThemeMode, colors: ThemeColors) => ({
+/** Paradas de um gradiente (da primeira para a última cor). */
+export type GradientColors = readonly [string, string, ...string[]];
+
+/**
+ * Gradientes que dependem do tema. `null` = sem gradiente naquele tema,
+ * usa a cor sólida equivalente de `colors`.
+ */
+export interface ThemeGradients {
+  /** Ícone ativo da tab bar (diagonal: amarelo no topo, verde embaixo). */
+  tabBarActiveIcon: GradientColors | null;
+  /** Texto do dia selecionado em "Dias que você costuma sair" (radial). */
+  dayItemSelectedText: GradientColors | null;
+}
+
+const lightGradients: ThemeGradients = {
+  tabBarActiveIcon: null,
+  dayItemSelectedText: ["#F4FF56", "#24E886", "#FD23D5"],
+};
+
+const darkGradients: ThemeGradients = {
+  tabBarActiveIcon: ["#F4FF56", "#24E886"],
+  dayItemSelectedText: null,
+};
+
+const buildTheme = (
+  mode: ThemeMode,
+  colors: ThemeColors,
+  gradients: ThemeGradients,
+) => ({
   mode,
   fonts,
   metrics,
   palette,
   colors,
+  gradients,
 });
 
-export const lightTheme = buildTheme("light", lightColors);
-export const darkTheme = buildTheme("dark", darkColors);
+export const lightTheme = buildTheme("light", lightColors, lightGradients);
+export const darkTheme = buildTheme("dark", darkColors, darkGradients);
 
 export const themes: Record<ThemeMode, AppTheme> = {
   light: lightTheme,
