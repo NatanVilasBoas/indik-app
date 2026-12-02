@@ -84,13 +84,7 @@ const Login = () => {
   };
 
   const handleRegister = () => {
-    // router.push("/register");
-    Toast.show({
-      type: "error",
-      text1: "Funcionalidade ainda não implementada",
-      text2:
-        "A tela de registro ainda não foi implementada. Aguarde futuras atualizações.",
-    });
+    router.push("/register");
   };
 
   if (isLoading) {
