@@ -1,50 +1,90 @@
-# Welcome to your Expo app 👋
+# Indika
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App mobile que recomenda o que fazer na cidade: cafés, restaurantes, bares, esportes e eventos, de acordo com o gosto e a rotina de cada pessoa. A primeira cidade é Botucatu (SP).
 
-## Get started
+Feito com React Native e Expo, para iOS e Android. **Em desenvolvimento:** veja [o que já funciona](docs/telas.md).
 
-1. Install dependencies
+## O que já tem
+
+- Login com e-mail e senha, sessão salva no aparelho e renovação automática do token
+- Cadastro em 11 passos, com validação e barra de progresso
+- Home com carrossel, categorias e recomendações (dados de exemplo)
+- Perfil com logout
+- Tema claro e escuro, seguindo o sistema ou a escolha do usuário
+- Base da tela de mapa, com pins próprios (falta definir o provedor do mapa)
+
+## Tecnologias
+
+| Área | Escolha |
+| --- | --- |
+| Base | Expo SDK 58, React Native 0.88, React 19 (com React Compiler), TypeScript |
+| Navegação | Expo Router (rotas por arquivo, tipadas) |
+| Estado e API | Redux Toolkit e RTK Query |
+| Estilo | styled-components, com tema tipado |
+| Formulário | React Hook Form e Yup |
+| Animação | Reanimated |
+| Dados sensíveis | Expo SecureStore |
+| Mapa | MapLibre React Native |
+
+## Como rodar
+
+Você precisa de Node.js, npm e do ambiente nativo: Xcode com CocoaPods (iOS) ou Android Studio (Android).
+
+> O **Expo Go não serve**: o projeto usa módulos nativos, como o MapLibre. É preciso gerar um build de desenvolvimento.
+
+1. Instale as dependências:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Crie o `.env` a partir do exemplo e preencha:
 
    ```bash
-   npx expo start
+   cp .env.example .env
    ```
 
-In the output, you'll find options to open the app in a
+   | Variável | Para que serve |
+   | --- | --- |
+   | `EXPO_PUBLIC_API_URL` | Endereço da API. Obrigatória: sem ela o app não abre. |
+   | `EXPO_PUBLIC_MOCK_AUTH` | `true` usa login e perfil falsos. Só vale em desenvolvimento. |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   Variáveis `EXPO_PUBLIC_` vão dentro do app e podem ser lidas por qualquer pessoa. Nunca ponha segredos nelas.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+3. Gere o build e abra o app:
 
-## Get a fresh project
+   ```bash
+   npm run ios
+   # ou
+   npm run android
+   ```
 
-When you're ready, run:
+Depois do primeiro build, `npm run dev-client` basta. Gere outro build quando instalar um pacote nativo ou mudar o `app.json`.
 
-```bash
-npm run reset-project
-```
+**Sem acesso à API?** Com `EXPO_PUBLIC_MOCK_AUTH=true`, qualquer e-mail e senha entram. O login demora uns 10 segundos, porque o mock simula uma rede lenta.
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Scripts
 
-## Learn more
+| Comando | O que faz |
+| --- | --- |
+| `npm run ios` / `npm run android` | Gera o build nativo e abre o app |
+| `npm run dev-client` | Inicia só o Metro, para um build já instalado |
+| `npm run prebuild` | Gera as pastas `ios/` e `android/` |
+| `npm run lint` | Roda o ESLint |
+| `npx tsc --noEmit` | Confere os tipos |
 
-To learn more about developing your project with Expo, look at the following resources:
+`ios/` e `android/` são geradas pelo Expo e não ficam no git. Mudança nativa vai no `app.json` ou em `plugins/`.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Documentação
 
-## Join the community
+- [Arquitetura](docs/arquitetura.md): pastas, navegação, estado e convenções
+- [Telas](docs/telas.md): o que cada tela faz e o que falta
+- [API e autenticação](docs/api-e-autenticacao.md): rotas, sessão, cadastro e mock
+- [Tema e componentes](docs/tema-e-componentes.md): cores, ícones e componentes de base
+- [Mapa](docs/mapa.md): como está montado e a decisão em aberto
 
-Join our community of developers creating universal apps.
+## Problemas comuns
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **`EXPO_PUBLIC_API_URL não definida`**: falta o `.env`. Depois de criar, reinicie o Metro.
+- **iOS bloqueia a API em HTTP**: builds Debug liberam HTTP pelo plugin `plugins/withDevHttp.js`. Em Release, a API precisa de HTTPS.
+- **`pod install` falha com erro de encoding**: rode com `LANG=en_US.UTF-8`.
