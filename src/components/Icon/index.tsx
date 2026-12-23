@@ -5,6 +5,7 @@ import { DefaultTheme, useTheme } from "styled-components/native";
 import { AppleIcon } from "../../../assets/icons/AppleIcon";
 import { ArrowLeftIcon } from "../../../assets/icons/ArrowLeftIcon";
 import { ArrowRightIcon } from "../../../assets/icons/ArrowRightIcon";
+import BarIcon from "../../../assets/icons/BarIcon";
 import BellIcon from "../../../assets/icons/BellIcon";
 import BreadIcon from "../../../assets/icons/BreadIcon";
 import { CheckIcon } from "../../../assets/icons/CheckIcon";
@@ -13,6 +14,7 @@ import CoffeeIcon from "../../../assets/icons/CoffeeIcon";
 import CheckRoundedIcon from "../../../assets/icons/CheckRoundedIcon";
 import { ClearIcon } from "../../../assets/icons/ClearIcon";
 import { ErrorIcon } from "../../../assets/icons/ErrorIcon";
+import EventIcon from "../../../assets/icons/EventIcon";
 import EyeCloseIcon from "../../../assets/icons/EyeCloseIcon";
 import EyeOpenIcon from "../../../assets/icons/EyeOpenIcon";
 import FilterIcon from "../../../assets/icons/FilterIcon";
@@ -34,6 +36,7 @@ import RestaurantIcon from "../../../assets/icons/RestaurantIcon";
 import SearchIcon from "../../../assets/icons/SearchIcon";
 import SearchIndikaIcon from "../../../assets/icons/SearchIndikaIcon";
 import SportIcon from "../../../assets/icons/SportIcon";
+import StarIcon from "../../../assets/icons/StarIcon";
 import CalendarLoveIcon from "../../../assets/icons/CalendarLoveIcon";
 import EditIcon from "../../../assets/icons/EditIcon";
 import HistoryIcon from "../../../assets/icons/HistoryIcon";
@@ -76,6 +79,9 @@ const iconRegistry = {
   sport: SportIcon,
   pin: PinIcon,
   restaurant: RestaurantIcon,
+  bar: BarIcon,
+  event: EventIcon,
+  star: StarIcon,
   calendarLove: CalendarLoveIcon,
   edit: EditIcon,
   history: HistoryIcon,

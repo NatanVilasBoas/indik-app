@@ -263,10 +263,65 @@ const darkGradients: ThemeGradients = {
   dayItemSelectedText: null,
 };
 
+/**
+ * Cores do mapa (MapLibre). Tiradas das telas de Mapa do Figma.
+ * Ruas sem nome e sem prédios: o mapa só serve de fundo para os pins.
+ */
+export interface MapColors {
+  background: string;
+  park: string;
+  water: string;
+  /** Ruas comuns. */
+  road: string;
+  /** Contorno das ruas comuns (`null` = sem contorno). */
+  roadCasing: string | null;
+  /** Avenidas e vias principais. */
+  roadMajor: string;
+  roadMajorCasing: string | null;
+  /** Balão dos pins de local. */
+  pinBackground: string;
+  pinText: string;
+  pinSubtext: string;
+  /** Pin selecionado (cores invertidas, como no Figma). */
+  pinSelectedBackground: string;
+  pinSelectedText: string;
+}
+
+const lightMapColors: MapColors = {
+  background: "#F5F3F3",
+  park: "#B3E5C5",
+  water: "#C9DAEA",
+  road: "#FCFCFC",
+  roadCasing: "#D8E0E4",
+  roadMajor: "#8AA4C0",
+  roadMajorCasing: "#7290B2",
+  pinBackground: palette.white,
+  pinText: palette.black,
+  pinSubtext: palette.greyMedium3,
+  pinSelectedBackground: palette.blackLight,
+  pinSelectedText: palette.white,
+};
+
+const darkMapColors: MapColors = {
+  background: "#1C2C4C",
+  park: "#1D3A48",
+  water: "#14213B",
+  road: "#304C78",
+  roadCasing: null,
+  roadMajor: "#3A5A8C",
+  roadMajorCasing: null,
+  pinBackground: "#1A1E28",
+  pinText: "#E4EBF0",
+  pinSubtext: "#7B7D84",
+  pinSelectedBackground: "#E4EBF0",
+  pinSelectedText: "#04070D",
+};
+
 const buildTheme = (
   mode: ThemeMode,
   colors: ThemeColors,
   gradients: ThemeGradients,
+  map: MapColors,
 ) => ({
   mode,
   fonts,
@@ -274,10 +329,21 @@ const buildTheme = (
   palette,
   colors,
   gradients,
+  map,
 });
 
-export const lightTheme = buildTheme("light", lightColors, lightGradients);
-export const darkTheme = buildTheme("dark", darkColors, darkGradients);
+export const lightTheme = buildTheme(
+  "light",
+  lightColors,
+  lightGradients,
+  lightMapColors,
+);
+export const darkTheme = buildTheme(
+  "dark",
+  darkColors,
+  darkGradients,
+  darkMapColors,
+);
 
 export const themes: Record<ThemeMode, AppTheme> = {
   light: lightTheme,

@@ -1,12 +1,7 @@
-import React from "react";
-import { Text, View } from "react-native";
+import MapScreen from "@/screens/Authenticated/MapScreen";
 
 const map = () => {
-  return (
-    <View>
-      <Text>map</Text>
-    </View>
-  );
+  return <MapScreen />;
 };
 
 export default map;
