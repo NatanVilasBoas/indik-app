@@ -1,6 +1,13 @@
+import type { ThemeMode } from "@/shared/theme/themes";
 import React from "react";
 import { Image, Text, View } from "react-native";
 import { useTheme } from "styled-components/native";
+
+/** O GIF tem fundo transparente: desenho escuro no claro e claro no escuro. */
+const loadingGif: Record<ThemeMode, number> = {
+  light: require("../../../assets/images/loading.gif"),
+  dark: require("../../../assets/images/loading-dark.gif"),
+};
 
 const Loading = () => {
   const theme = useTheme();
@@ -15,7 +22,7 @@ const Loading = () => {
       }}
     >
       <Image
-        source={require("../../../assets/images/loading.gif")}
+        source={loadingGif[theme.mode]}
         style={{ width: 120, height: 120 }}
       />
       <Text
