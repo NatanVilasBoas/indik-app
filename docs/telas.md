@@ -42,7 +42,7 @@ A conta só é criada no último passo.
 
 Carrossel com indicador de página, busca, categorias e "Feitos para você". Os dados vêm de `src/shared/mocks/home.ts`.
 
-**Falta:** a busca não aceita texto, e tocar em cards, categorias ou favoritos não faz nada. O sino troca o tema (sistema, claro, escuro). É provisório.
+**Falta:** a busca não aceita texto, e tocar em cards, categorias ou favoritos não faz nada. O sino também: no Figma ele abre Notificações.
 
 ## Mapa
 
@@ -50,9 +50,9 @@ Mostra só a cor de fundo, porque o provedor ainda não foi escolhido. Veja [Map
 
 ## Perfil
 
-Mostra nome e iniciais do usuário, atalhos, dias em que costuma sair e o menu. "Sair da conta" encerra a sessão.
+Mostra nome e iniciais do usuário, atalhos, dias em que costuma sair e o menu. "Aparência" troca o tema: sistema, claro ou escuro. Essa linha ainda não está no Figma. "Sair da conta" encerra a sessão.
 
-**Falta:** "Pessoa noturna" e os dias marcados são fixos. Fora "Editar" e "Sair da conta", os botões não fazem nada.
+**Falta:** "Pessoa noturna" e os dias marcados são fixos. Fora "Editar", "Aparência" e "Sair da conta", os botões não fazem nada.
 
 ## Editar perfil
 

@@ -47,6 +47,7 @@ import ShieldIcon from "../../../assets/icons/ShieldIcon";
 import UserIcon from "../../../assets/icons/UserIcon";
 import AvatarEditIcon from "../../../assets/icons/AvatarEditIcon";
 import CalendarIcon from "../../../assets/icons/CalendarIcon";
+import SunIcon from "../../../assets/icons/SunIcon";
 import TasteDrinkIcon from "../../../assets/icons/TasteDrinkIcon";
 import TasteFoodIcon from "../../../assets/icons/TasteFoodIcon";
 import TasteFreeTimeIcon from "../../../assets/icons/TasteFreeTimeIcon";
@@ -98,6 +99,7 @@ const iconRegistry = {
   user: UserIcon,
   avatarEdit: AvatarEditIcon,
   calendar: CalendarIcon,
+  sun: SunIcon,
   tasteDrink: TasteDrinkIcon,
   tasteFood: TasteFoodIcon,
   tasteFreeTime: TasteFreeTimeIcon,

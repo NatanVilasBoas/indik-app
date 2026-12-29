@@ -8,6 +8,7 @@ import React from "react";
 import { ActivityIndicator, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "styled-components/native";
+import AppearanceRow from "./components/AppearanceRow";
 import { useLogout } from "./hooks/useLogout";
 import {
   ActionButton,
@@ -198,6 +199,7 @@ const Profile = () => {
                 <Icon name="chevronRight" size={12} color="textSubtle" />
               </MenuItem>
             ))}
+            <AppearanceRow />
           </Card>
 
           <Card>

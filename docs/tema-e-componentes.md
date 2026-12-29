@@ -27,7 +27,7 @@ const { mode, preference, setPreference } = useThemeMode();
 setPreference("dark"); // "system" | "light" | "dark"
 ```
 
-A escolha fica salva no aparelho. O padrão é seguir o sistema.
+A pessoa troca em **Perfil → Aparência**. A escolha fica salva no aparelho. O padrão é seguir o sistema.
 
 **Cor nova:** adicione na interface `ThemeColors` e nos dois temas. O TypeScript acusa se faltar em um.
 
