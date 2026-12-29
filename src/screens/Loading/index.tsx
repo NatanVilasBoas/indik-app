@@ -1,5 +1,4 @@
 import type { ThemeMode } from "@/shared/theme/themes";
-import React from "react";
 import { Image, Text, View } from "react-native";
 import { useTheme } from "styled-components/native";
 
@@ -23,7 +22,7 @@ const Loading = () => {
     >
       <Image
         source={loadingGif[theme.mode]}
-        style={{ width: 120, height: 120 }}
+        style={{ width: 120, height: 121 }}
       />
       <Text
         style={{
