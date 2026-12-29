@@ -9,9 +9,10 @@ export const Container = styled.ScrollView.attrs({
   background-color: ${({ theme }) => theme.colors.background};
 `;
 
-export const TopSection = styled.View`
+export const TopSection = styled.View<{ $topInset: number }>`
   padding: ${({ theme }) =>
     theme.mode === "dark" ? "16px 12px 12px" : "16px 16px 24px"};
+  padding-top: ${({ $topInset }) => $topInset + 16}px;
   margin-bottom: ${({ theme }) => (theme.mode === "dark" ? 16 : 0)}px;
   border-bottom-left-radius: ${({ theme }) =>
     theme.mode === "dark" ? 40 : 0}px;
