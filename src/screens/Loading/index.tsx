@@ -22,7 +22,7 @@ const Loading = () => {
     >
       <Image
         source={loadingGif[theme.mode]}
-        style={{ width: 120, height: 121 }}
+        style={{ width: 120, height: 120 }}
       />
       <Text
         style={{
