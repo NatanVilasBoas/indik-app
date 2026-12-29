@@ -45,6 +45,12 @@ import MapSearchIcon from "../../../assets/icons/MapSearchIcon";
 import QuestionIcon from "../../../assets/icons/QuestionIcon";
 import ShieldIcon from "../../../assets/icons/ShieldIcon";
 import UserIcon from "../../../assets/icons/UserIcon";
+import AvatarEditIcon from "../../../assets/icons/AvatarEditIcon";
+import CalendarIcon from "../../../assets/icons/CalendarIcon";
+import TasteDrinkIcon from "../../../assets/icons/TasteDrinkIcon";
+import TasteFoodIcon from "../../../assets/icons/TasteFoodIcon";
+import TasteFreeTimeIcon from "../../../assets/icons/TasteFreeTimeIcon";
+import TasteMusicIcon from "../../../assets/icons/TasteMusicIcon";
 
 const iconRegistry = {
   clear: ClearIcon,
@@ -90,6 +96,12 @@ const iconRegistry = {
   question: QuestionIcon,
   shield: ShieldIcon,
   user: UserIcon,
+  avatarEdit: AvatarEditIcon,
+  calendar: CalendarIcon,
+  tasteDrink: TasteDrinkIcon,
+  tasteFood: TasteFoodIcon,
+  tasteFreeTime: TasteFreeTimeIcon,
+  tasteMusic: TasteMusicIcon,
 };
 
 export interface IconProps {

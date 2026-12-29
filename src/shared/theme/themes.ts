@@ -33,6 +33,7 @@ export interface ThemeColors {
   inputBackground: string;
   inputDisabledBackground: string;
   inputIcon: string;
+  inputLabel: string;
 
   // Ícones
   icon: string;
@@ -86,6 +87,14 @@ export interface ThemeColors {
   dayItemSelectedBackground: string;
   dayItemSelectedText: string;
 
+  // Editar perfil
+  editProfileHeaderStart: string;
+  editProfileHeaderEnd: string;
+  editProfileCalendarIcon: string;
+  tasteFreeTimeStroke: string;
+  tasteMusicStroke: string;
+  tasteFoodStroke: string;
+
   // Feedback
   danger: string;
 
@@ -115,6 +124,7 @@ const lightColors: ThemeColors = {
   inputBackground: "transparent",
   inputDisabledBackground: palette.greyLight2,
   inputIcon: palette.primaryDark,
+  inputLabel: "rgba(0, 0, 0, 0.6)",
 
   icon: palette.black,
   onPrimary: palette.primaryDark,
@@ -161,6 +171,13 @@ const lightColors: ThemeColors = {
   dayItemSelectedBackground: palette.black,
   dayItemSelectedText: "#24E886",
 
+  editProfileHeaderStart: "#F3F3F3",
+  editProfileHeaderEnd: "#F3F3F3",
+  editProfileCalendarIcon: palette.grey,
+  tasteFreeTimeStroke: "#791E02",
+  tasteMusicStroke: "#B3009B",
+  tasteFoodStroke: "#590000",
+
   danger: palette.error2,
 
   logoTint: undefined,
@@ -188,6 +205,7 @@ const darkColors: ThemeColors = {
   inputBackground: "#1A1E28",
   inputDisabledBackground: "#282D38",
   inputIcon: "#E4EBF0",
+  inputLabel: "#E4EBF0",
 
   icon: "#E4EBF0",
   onPrimary: "#093A22",
@@ -233,6 +251,13 @@ const darkColors: ThemeColors = {
   dayItemText: "#BDC7D6",
   dayItemSelectedBackground: "#BDC7D6",
   dayItemSelectedText: "#04070D",
+
+  editProfileHeaderStart: "#041027",
+  editProfileHeaderEnd: "#0E44BA",
+  editProfileCalendarIcon: "#E4EBF0",
+  tasteFreeTimeStroke: palette.white,
+  tasteMusicStroke: palette.black,
+  tasteFoodStroke: "#C20C0C",
 
   danger: palette.error2,
 

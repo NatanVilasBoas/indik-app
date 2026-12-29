@@ -28,10 +28,11 @@ O atalho `@/` aponta para `src/`.
 | `/authenticated` | Home |
 | `/authenticated/map` | Mapa |
 | `/authenticated/profile` | Perfil |
+| `/edit-profile` | Editar perfil, por cima das abas |
 
-- As três últimas ficam em abas, com uma `TabBar` própria.
+- Home, Mapa e Perfil ficam em abas, com uma `TabBar` própria.
 - No cadastro, a rota decide o próximo passo e o passa para a tela em `handleContinue`. A tela não conhece a ordem do fluxo. A barra de progresso vem de `stepByRoute`, em `src/app/register/_layout.tsx`.
-- **As rotas de `/authenticated` ainda não são protegidas.** Um deep link abre a tela sem login.
+- **As rotas de `/authenticated` e a `/edit-profile` ainda não são protegidas.** Um deep link abre a tela sem login.
 
 ## Estado
 
@@ -39,6 +40,7 @@ O atalho `@/` aponta para `src/`.
 | --- | --- |
 | `auth` | Tokens e usuário |
 | `register` | Respostas do cadastro, até o envio |
+| `preferences` | Gostos editados no perfil, só em memória |
 | `api` | Cache do RTK Query |
 
 `store/listeners.ts` cuida dos efeitos da sessão: salva os tokens quando mudam e, no logout, limpa os tokens e o cache.

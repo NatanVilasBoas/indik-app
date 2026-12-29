@@ -23,3 +23,10 @@ export interface AuthState {
   refreshToken: string | null;
   user: User | null;
 }
+
+export interface PreferencesState {
+  drinks: string[];
+  freeTime: string[];
+  music: string[];
+  foods: string[];
+}

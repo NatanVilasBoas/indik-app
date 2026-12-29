@@ -2,12 +2,14 @@ import { api } from "@/services/api";
 import { configureStore } from "@reduxjs/toolkit";
 import { listenerMiddleware } from "./listeners";
 import { AuthSlice } from "./slices/auth";
+import { PreferencesSlice } from "./slices/preferences";
 import { RegisterSlice } from "./slices/register";
 
 export const store = configureStore({
   reducer: {
     register: RegisterSlice.reducer,
     auth: AuthSlice.reducer,
+    preferences: PreferencesSlice.reducer,
     [api.reducerPath]: api.reducer,
   },
   middleware: (getDefaultMiddleware) =>

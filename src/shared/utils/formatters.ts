@@ -44,6 +44,15 @@ export const birthDateToISO = (value: string) => {
 };
 
 /**
+ * Converte uma data ISO 8601 para "dd/mm/aaaa". Lê a data em UTC, igual ao
+ * `birthDateToISO`, para o fuso não mudar o dia.
+ */
+export const isoToBirthDate = (value?: string) => {
+  const [year, month, day] = (value ?? "").slice(0, 10).split("-");
+  return year && month && day ? `${day}/${month}/${year}` : "";
+};
+
+/**
  * Separa um nome completo em primeiro nome e sobrenome.
  */
 export const splitFullName = (fullName: string) => {

@@ -2,6 +2,7 @@ import BaseInput from "@/components/BaseInput";
 import CTAButton from "@/components/CTAButton";
 import Icon from "@/components/Icon";
 import { RegisterScreensBaseProps } from "@/shared/interfaces/registerScreens";
+import { birthDateSchema } from "@/shared/schemas/birthDate";
 import { formatBirthDate } from "@/shared/utils/formatters";
 import { RegisterActions } from "@/store/slices/register";
 import React from "react";
@@ -9,7 +10,6 @@ import { Controller, useForm } from "react-hook-form";
 import { Text, View } from "react-native";
 import { useDispatch } from "react-redux";
 import * as yup from "yup";
-import { birthDateSchema } from "./schema";
 import { Container, Title } from "./styles";
 
 interface BirthDateFormValues {

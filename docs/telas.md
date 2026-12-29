@@ -9,6 +9,7 @@ Situação em dezembro de 2026.
 | Home | Pronto | De exemplo |
 | Mapa | Só o fundo | Nenhum |
 | Perfil | Pronto | Nome vem da API; o resto é fixo |
+| Editar perfil | Pronto | Só em memória |
 
 ## Login
 
@@ -51,4 +52,15 @@ Mostra só a cor de fundo, porque o provedor ainda não foi escolhido. Veja [Map
 
 Mostra nome e iniciais do usuário, atalhos, dias em que costuma sair e o menu. "Sair da conta" encerra a sessão.
 
-**Falta:** "Pessoa noturna" e os dias marcados são fixos. Fora o "Sair da conta", os botões não fazem nada.
+**Falta:** "Pessoa noturna" e os dias marcados são fixos. Fora "Editar" e "Sair da conta", os botões não fazem nada.
+
+## Editar perfil
+
+Abre pelo botão "Editar" do Perfil. Muda nome, data de nascimento e gostos. Cada gosto abre na própria linha, com as mesmas opções do cadastro. Nome e data são validados ao salvar.
+
+**Falta:**
+
+- **Salvar na API:** ainda não há rota ligada. A mudança some ao fechar o app.
+- **Gostos do cadastro:** não aparecem aqui, porque a API não os guarda.
+- **Foto:** o lápis é só visual.
+- **Data:** é digitada. O calendário é só visual.

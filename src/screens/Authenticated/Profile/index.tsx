@@ -1,7 +1,9 @@
 import GradientText from "@/components/GradientText";
 import Icon, { IconName } from "@/components/Icon";
+import { userSubtitleMock } from "@/shared/mocks/profile";
 import { useAppSelector } from "@/store/hooks";
 import { LinearGradient } from "expo-linear-gradient";
+import { Href, useRouter } from "expo-router";
 import React from "react";
 import { ActivityIndicator, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -38,10 +40,12 @@ import {
 interface Option {
   label: string;
   icon: IconName;
+  /** Tela aberta ao tocar. Sem ela, o botão ainda não faz nada. */
+  href?: Href;
 }
 
 const actions: Option[] = [
-  { label: "Editar", icon: "edit" },
+  { label: "Editar", icon: "edit", href: "/edit-profile" },
   { label: "Histórico", icon: "history" },
   { label: "Favoritos", icon: "heartOutline" },
 ];
@@ -55,7 +59,6 @@ const menuItems: Option[] = [
 const weekDays = ["D", "S", "T", "Q", "Q", "S", "S"];
 
 // TODO: trocar pelos dados do usuário quando a API expuser essas informações.
-const userSubtitleMock = "Pessoa noturna";
 const outingDaysMock = [2, 5, 6];
 
 const getInitials = (firstName?: string, lastName?: string) =>
@@ -63,6 +66,7 @@ const getInitials = (firstName?: string, lastName?: string) =>
 
 const Profile = () => {
   const theme = useTheme();
+  const router = useRouter();
   const user = useAppSelector((state) => state.auth.user);
   const { logout, isLoading } = useLogout();
 
@@ -111,8 +115,12 @@ const Profile = () => {
               <UserSubtitle>{userSubtitleMock}</UserSubtitle>
             </UserInfo>
             <ActionsRow>
-              {actions.map(({ label, icon }) => (
-                <ActionButton key={label} accessibilityRole="button">
+              {actions.map(({ label, icon, href }) => (
+                <ActionButton
+                  key={label}
+                  accessibilityRole="button"
+                  onPress={href ? () => router.push(href) : undefined}
+                >
                   <ActionIcon>
                     <Icon
                       name={icon}

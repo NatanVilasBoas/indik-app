@@ -45,9 +45,9 @@ export const Content = styled.View`
 `;
 
 export const LabelText = styled.Text`
-  font-family: ${(props) => props.theme.fonts.UnageoRegular};
+  font-family: ${(props) => props.theme.fonts.PlusJakartaSansRegular};
   font-size: ${(props) => props.theme.fonts.sizeSmall}px;
-  color: ${(props) => props.theme.colors.textSecondary};
+  color: ${(props) => props.theme.colors.inputLabel};
   margin-bottom: 6px;
 `;
 
